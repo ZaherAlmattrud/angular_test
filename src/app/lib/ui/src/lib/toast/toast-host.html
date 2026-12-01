@@ -1,0 +1,81 @@
+@if (toasts$ | async; as toasts) { @for (position of positions; track position)
+{ @if (toastsForPosition(toasts, position); as positionedToasts) { @if
+(positionedToasts.length) {
+<div
+  class="toast-shell"
+  [class.toast-shell--top-end]="position === 'top-end'"
+  [class.toast-shell--top-start]="position === 'top-start'"
+  [class.toast-shell--top-center]="position === 'top-center'"
+  [class.toast-shell--bottom-end]="position === 'bottom-end'"
+  [class.toast-shell--bottom-start]="position === 'bottom-start'"
+  [class.toast-shell--bottom-center]="position === 'bottom-center'"
+  aria-atomic="false"
+  dir="rtl"
+>
+  @for (toast of positionedToasts; track toast.id) {
+  <article
+    class="toast"
+    [class.toast--success]="toast.variant === 'success'"
+    [class.toast--error]="toast.variant === 'error'"
+    [class.toast--warning]="toast.variant === 'warning'"
+    [class.toast--info]="toast.variant === 'info'"
+    [class.toast--custom]="toast.variant === 'custom'"
+    [attr.role]="toast.ariaLive === 'assertive' ? 'alert' : 'status'"
+    [attr.aria-live]="toast.ariaLive"
+    aria-atomic="true"
+  >
+    <div class="toast__content">
+      <div class="toast__icon" aria-hidden="true">
+        @if (toast.iconClass) {
+        <i [class]="toast.iconClass"></i>
+        } @else {
+        <ng-icon
+          [name]="toast.icon"
+          size="1.125rem"
+          strokeWidth="2.25"
+          aria-hidden="true"
+        />
+        }
+      </div>
+
+      <div class="toast__body">
+        <div class="toast__header">
+          <div class="toast__copy">
+            <p class="toast__title">{{ toast.title }}</p>
+
+            @if (toast.message) {
+            <p class="toast__message">{{ toast.message }}</p>
+            }
+          </div>
+
+          @if (toast.dismissible) {
+          <button
+            class="toast__close"
+            type="button"
+            [attr.aria-label]="toast.closeLabel"
+            (click)="dismiss(toast)"
+          >
+            <ng-icon
+              name="tablerX"
+              size="0.95rem"
+              strokeWidth="2.5"
+              aria-hidden="true"
+            />
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (toast.showProgress && toast.duration > 0) {
+    <div class="toast__progress" aria-hidden="true">
+      <span
+        class="toast__progress-bar"
+        [style.--toast-duration]="toast.duration + 'ms'"
+      ></span>
+    </div>
+    }
+  </article>
+  }
+</div>
+} } } }

@@ -1,0 +1,151 @@
+<ng-template #dialogTemplate>
+  <div
+    class="moe-dialog"
+    [class.moe-dialog--sm]="size === 'sm'"
+    [class.moe-dialog--md]="size === 'md'"
+    [class.moe-dialog--lg]="size === 'lg'"
+    [class.moe-dialog--closing]="closing"
+    [class.moe-dialog--tone-default]="tone === 'default'"
+    [class.moe-dialog--tone-danger]="tone === 'danger'"
+    [class.moe-dialog--tone-success]="tone === 'success'"
+    [class.moe-dialog--tone-warning]="tone === 'warning'"
+    [class.moe-dialog--tone-info]="tone === 'info'"
+    [attr.aria-busy]="loading ? 'true' : null"
+    [attr.dir]="direction"
+    tabindex="-1"
+  >
+    <div
+      class="moe-dialog__surface"
+      (animationend)="onSurfaceAnimationEnd($event)"
+    >
+      <!-- ===================================================
+           Header
+           =================================================== -->
+
+      <header
+        class="moe-dialog__header"
+        [class.moe-dialog__header--without-icon]="!showIcon"
+      >
+        @if (showIcon) {
+          <span class="moe-dialog__icon" aria-hidden="true">
+            <ng-icon
+              [name]="resolvedIcon"
+              strokeWidth="2"
+              aria-hidden="true"
+            />
+          </span>
+        }
+
+        <div class="moe-dialog__heading">
+          <h2
+            class="moe-dialog__title"
+            [id]="titleId"
+          >
+            {{ title }}
+          </h2>
+
+          @if (description?.trim()) {
+            <p
+              class="moe-dialog__description"
+              [id]="descriptionId"
+            >
+              {{ description }}
+            </p>
+          }
+        </div>
+
+        @if (showCloseButton) {
+          <button
+            type="button"
+            class="moe-dialog__close"
+            [disabled]="loading"
+            [attr.aria-label]="closeLabel"
+            (click)="onCloseButton()"
+          >
+            <ng-icon
+              name="tablerX"
+              strokeWidth="2"
+              aria-hidden="true"
+            />
+          </button>
+        }
+      </header>
+
+      <!-- ===================================================
+           Body
+           =================================================== -->
+
+      <div class="moe-dialog__body">
+        <ng-content />
+      </div>
+
+      <!-- ===================================================
+           Error
+           =================================================== -->
+
+      @if (errorMessage?.trim()) {
+        <div class="moe-dialog__error-wrap">
+          <p
+            class="moe-dialog__error"
+            [id]="errorId"
+            role="alert"
+          >
+            {{ errorMessage }}
+          </p>
+        </div>
+      }
+
+      <!-- ===================================================
+           Actions
+           =================================================== -->
+
+      @if (showCancel || showConfirm) {
+        <footer class="moe-dialog__footer">
+          <div class="moe-dialog__actions">
+            @if (showCancel) {
+              <div
+                class="
+                  moe-dialog__action
+                  moe-dialog__action--cancel
+                "
+              >
+                <moe-button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  fullWidth
+                  [disabled]="loading"
+                  (click)="onCancel()"
+                >
+                  {{ cancelLabel }}
+                </moe-button>
+              </div>
+            }
+
+            @if (showConfirm) {
+              <div
+                class="
+                  moe-dialog__action
+                  moe-dialog__action--confirm
+                "
+              >
+                <moe-button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  fullWidth
+                  [tone]="confirmTone"
+                  [disabled]="isConfirmDisabled"
+                  [loading]="loading"
+                  (click)="onConfirm()"
+                >
+                  {{ confirmLabel }}
+                </moe-button>
+              </div>
+            }
+          </div>
+        </footer>
+      }
+    </div>
+  </div>
+</ng-template>

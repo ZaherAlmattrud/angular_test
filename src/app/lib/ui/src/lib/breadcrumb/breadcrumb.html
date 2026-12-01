@@ -1,0 +1,106 @@
+@if (displayItems().length > 0) {
+<nav
+  class="moe-breadcrumb"
+  [attr.aria-label]="ariaLabel()"
+  [attr.dir]="direction()"
+>
+  <ol
+    class="moe-breadcrumb__list"
+    [class.moe-breadcrumb__list--md]="
+        size() === 'md'
+      "
+  >
+    @for ( item of displayItems(); track item.id ?? item.route ?? item.href ??
+    item.label; let first = $first; let last = $last; let index = $index; let
+    count = $count ) {
+    <li
+      class="moe-breadcrumb__item"
+      [class.moe-breadcrumb__item--mobile-hidden]="
+            count > 3 &&
+            !first &&
+            index < count - 2
+          "
+    >
+      @if (last) {
+      <span
+        class="moe-breadcrumb__node moe-breadcrumb__current"
+        aria-current="page"
+        [attr.title]="item.label"
+      >
+        @if (item.icon) {
+        <span class="moe-breadcrumb__icon" aria-hidden="true">
+          <ng-icon [name]="item.icon" strokeWidth="2" />
+        </span>
+        }
+
+        <span class="moe-breadcrumb__label"> {{ item.label }} </span>
+      </span>
+      } @else if ( item.route && !item.disabled ) {
+      <a
+        class="moe-breadcrumb__node moe-breadcrumb__link"
+        [routerLink]="item.route"
+        [attr.title]="item.label"
+      >
+        @if (item.icon) {
+        <span class="moe-breadcrumb__icon" aria-hidden="true">
+          <ng-icon [name]="item.icon" strokeWidth="2" />
+        </span>
+        }
+
+        <span class="moe-breadcrumb__label"> {{ item.label }} </span>
+      </a>
+      } @else if ( item.href && !item.disabled ) {
+      <a
+        class="moe-breadcrumb__node moe-breadcrumb__link"
+        [href]="item.href"
+        [attr.title]="item.label"
+      >
+        @if (item.icon) {
+        <span class="moe-breadcrumb__icon" aria-hidden="true">
+          <ng-icon [name]="item.icon" strokeWidth="2" />
+        </span>
+        }
+
+        <span class="moe-breadcrumb__label"> {{ item.label }} </span>
+      </a>
+      } @else {
+      <span
+        class="moe-breadcrumb__node moe-breadcrumb__disabled"
+        aria-disabled="true"
+        [attr.title]="item.label"
+      >
+        @if (item.icon) {
+        <span class="moe-breadcrumb__icon" aria-hidden="true">
+          <ng-icon [name]="item.icon" strokeWidth="2" />
+        </span>
+        }
+
+        <span class="moe-breadcrumb__label"> {{ item.label }} </span>
+      </span>
+      } @if (!last) {
+      <span class="moe-breadcrumb__separator" aria-hidden="true" dir="ltr">
+        @if (direction() === 'rtl') {
+        <ng-icon name="tablerChevronLeft" strokeWidth="3.5" />
+        } @else {
+        <ng-icon name="tablerChevronRight" strokeWidth="3.5" />
+        }
+      </span>
+      }
+    </li>
+
+    @if ( first && count > 3 ) {
+    <li class="moe-breadcrumb__mobile-ellipsis" aria-hidden="true">
+      <span>…</span>
+
+      <span class="moe-breadcrumb__separator" dir="ltr">
+        @if (direction() === 'rtl') {
+        <ng-icon name="tablerChevronLeft" strokeWidth="2.5" />
+        } @else {
+        <ng-icon name="tablerChevronRight" strokeWidth="2.5" />
+        }
+      </span>
+    </li>
+    } }
+  </ol>
+</nav>
+}

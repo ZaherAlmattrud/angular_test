@@ -1,0 +1,270 @@
+@if (label) {
+  <label
+    class="moe-dropdown__label"
+    [class.moe-dropdown__label--sm]="size === 'sm'"
+    [class.moe-dropdown__label--md]="size === 'md'"
+    [class.moe-dropdown__label--lg]="size === 'lg'"
+    [id]="labelId"
+    [for]="triggerId"
+  >
+    {{ label }}
+    @if (required) {
+      <span aria-hidden="true" class="moe-dropdown__required">*</span>
+    }
+  </label>
+}
+
+<button
+  cdkOverlayOrigin
+  #dropdownOrigin="cdkOverlayOrigin"
+  type="button"
+  role="combobox"
+  class="moe-dropdown__control moe-dropdown__trigger"
+  [id]="triggerId"
+  [attr.name]="name || null"
+  [attr.aria-label]="ariaLabel || null"
+  [attr.aria-haspopup]="isTree ? 'tree' : 'listbox'"
+  [attr.aria-labelledby]="ariaLabel ? null : label ? labelId : null"
+  [attr.aria-controls]="isOpen ? listboxId : null"
+  [attr.aria-expanded]="isOpen"
+  [attr.aria-invalid]="invalid ? 'true' : null"
+  [attr.aria-required]="required ? 'true' : null"
+  [attr.aria-describedby]="ariaDescribedBy"
+  [attr.aria-activedescendant]="activeOptionId"
+  [attr.aria-busy]="loading ? 'true' : null"
+  [class.moe-dropdown__control--sm]="size === 'sm'"
+  [class.moe-dropdown__control--md]="size === 'md'"
+  [class.moe-dropdown__control--lg]="size === 'lg'"
+  [class.is-invalid]="invalid"
+  [class.is-disabled]="isDisabled"
+  [class.is-loading]="loading"
+  [class.is-open]="isOpen"
+  [disabled]="isDisabled"
+  [moeTooltip]="displayLabel"
+  [moeTooltipDisabled]="isOpen"
+  (click)="toggleOpen()"
+  (blur)="markTouched()"
+  (keydown)="handleKeydown($event)"
+>
+  <span class="moe-dropdown__addon moe-dropdown__addon--prefix">
+    <ng-content select="[moeDropdownPrefix]" />
+  </span>
+
+  <span
+    class="moe-dropdown__value"
+    [class.moe-dropdown__value--placeholder]="isPlaceholderVisible"
+  >{{ displayLabel }}</span>
+
+  <span class="moe-dropdown__addon moe-dropdown__addon--suffix">
+    <ng-content select="[moeDropdownSuffix]" />
+  </span>
+
+  <span class="moe-dropdown__indicator" aria-hidden="true">
+    @if (loading) {
+      <ng-icon aria-hidden="true" class="moe-dropdown__spinner"
+               name="tablerLoader2" size="0.9375rem" strokeWidth="2.25" />
+    } @else {
+      <ng-icon aria-hidden="true" name="tablerChevronDown"
+               size="0.9375rem" strokeWidth="2" />
+    }
+  </span>
+</button>
+
+@if (invalid && errorMessage) {
+  <div class="moe-dropdown__messages">
+    <p class="moe-dropdown__message moe-dropdown__message--error" [id]="errorId">
+      {{ errorMessage }}
+    </p>
+  </div>
+} @else if (hint) {
+  <div class="moe-dropdown__messages">
+    <p class="moe-dropdown__message" [id]="hintId">{{ hint }}</p>
+  </div>
+}
+
+<ng-template
+  #connectedOverlay="cdkConnectedOverlay"
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="dropdownOrigin"
+  [cdkConnectedOverlayOpen]="isOpen"
+  [cdkConnectedOverlayPositions]="overlayPositions"
+  [cdkConnectedOverlayScrollStrategy]="overlayScrollStrategy"
+  [cdkConnectedOverlayHasBackdrop]="false"
+  [cdkConnectedOverlayPush]="true"
+  [cdkConnectedOverlayLockPosition]="false"
+  [cdkConnectedOverlayFlexibleDimensions]="false"
+  [cdkConnectedOverlayGrowAfterOpen]="false"
+  [cdkConnectedOverlayViewportMargin]="8"
+  (attach)="onOverlayAttach()"
+  (overlayOutsideClick)="handleOutsideClick($event)"
+  (overlayKeydown)="handleOverlayKeydown($event)"
+  (detach)="onOverlayDetach()"
+>
+  <div [attr.dir]="overlayDirection" [class.is-tree]="isTree" class="moe-dropdown__panel">
+    @if (searchable) {
+      <div class="moe-dropdown__search">
+        <ng-icon name="tablerSearch" size="0.875rem" aria-hidden="true" />
+        <input
+          type="search"
+          [attr.aria-activedescendant]="activeOptionId"
+          class="moe-dropdown__search-input"
+          autocomplete="off"
+          [value]="searchQuery"
+          [placeholder]="searchPlaceholder"
+          [attr.aria-label]="searchAriaLabel"
+          [attr.aria-controls]="listboxId"
+          role="searchbox"
+          (input)="onSearch($event)"
+          (keydown)="handleSearchKeydown($event)"
+        />
+      </div>
+    }
+
+    @if (isTree) {
+      <div
+        [attr.aria-labelledby]="label ? labelId : triggerId"
+        [id]="listboxId"
+        class="moe-dropdown__listbox moe-dropdown__tree"
+        role="tree"
+      >
+        @if (hasOptions) {
+          @for (group of visibleGroups; track group.index) {
+            <div
+              [attr.aria-label]="group.label"
+              class="moe-dropdown__group"
+              role="group"
+            >
+              <p aria-hidden="true" class="moe-dropdown__group-label">
+                @for (part of optionLabelParts(group.label); track $index) {
+                  @if (part.highlighted) {
+                    <mark class="moe-dropdown__match">{{ part.text }}</mark>
+                  } @else {
+                    {{ part.text }}
+                  }
+                }
+              </p>
+              <ng-container
+                [ngTemplateOutletContext]="{ $implicit: group.rows }"
+                [ngTemplateOutlet]="treeNodes"
+              />
+            </div>
+          }
+          <ng-container
+            [ngTemplateOutletContext]="{ $implicit: visibleItems }"
+            [ngTemplateOutlet]="treeNodes"
+          />
+        }
+      </div>
+      @if (!hasOptions) {
+        <p class="moe-dropdown__empty" role="status">
+          {{ searchQuery.trim() ? noResultsLabel : emptyLabel }}
+        </p>
+      }
+    } @else {
+      <div
+        [attr.aria-labelledby]="label ? labelId : triggerId"
+        [id]="listboxId"
+        class="moe-dropdown__listbox"
+        role="listbox"
+      >
+        @if (hasOptions) {
+          @for (row of visibleItems; track row.item.id) {
+            <div
+              (click)="onItemClick(row)"
+              (keydown)="handleKeydown($event)"
+              (mousedown)="$event.preventDefault()"
+              (mouseenter)="onItemHover(row)"
+              [attr.aria-disabled]="row.disabled ? 'true' : null"
+              [attr.aria-selected]="isSelected(row.item)"
+              [class.is-active]="isActiveItem(row.item)"
+              [class.is-disabled]="row.disabled"
+              [class.is-selected]="isSelected(row.item)"
+              [id]="itemId(row.item.id)"
+              [moeTooltip]="row.item.label"
+              class="moe-dropdown__option"
+              role="option"
+              tabindex="-1"
+            >
+              <span [class.moe-dropdown__option-label--wrap]="row.item.wrapLabel"
+                    class="moe-dropdown__option-label">
+                @for (part of optionLabelParts(row.item.label); track $index) {
+                  @if (part.highlighted) {
+                    <mark class="moe-dropdown__match">{{ part.text }}</mark>
+                  } @else {
+                    {{ part.text }}
+                  }
+                }
+              </span>
+              @if (isSelected(row.item)) {
+                <ng-icon aria-hidden="true" class="moe-dropdown__option-check"
+                         name="tablerCheck" size="0.875rem" strokeWidth="2.25" />
+              }
+            </div>
+          }
+        }
+      </div>
+      @if (!hasOptions) {
+        <p class="moe-dropdown__empty" role="status">
+          {{ searchQuery.trim() ? noResultsLabel : emptyLabel }}
+        </p>
+      }
+    }
+  </div>
+</ng-template>
+
+<!-- Reused at every depth. The container doesn't add an extra DOM wrapper. -->
+<ng-template #treeNodes let-rows>
+  @for (row of rows; track row.item.id) {
+    <div
+      [attr.aria-disabled]="row.disabled ? 'true' : null"
+      [attr.aria-expanded]="isParent(row.item) ? row.expanded : null"
+      [attr.aria-selected]="isParent(row.item) ? null : isSelected(row.item)"
+      [id]="itemId(row.item.id)"
+      class="moe-dropdown__tree-item"
+      role="treeitem"
+    >
+      <div
+        (click)="onItemClick(row)"
+        (keydown)="handleKeydown($event)"
+        (mousedown)="$event.preventDefault()"
+        (mouseenter)="onItemHover(row)"
+        [class.is-active]="isActiveItem(row.item)"
+        [class.is-disabled]="row.disabled"
+        [class.is-selected]="isSelected(row.item)"
+        [moeTooltip]="row.item.label"
+        class="moe-dropdown__tree-row"
+        tabindex="-1"
+      >
+        @if (isParent(row.item)) {
+          <ng-icon [name]="row.expanded ? 'tablerChevronDown' : 'tablerChevronRight'"
+                   aria-hidden="true"
+                   class="moe-dropdown__tree-chevron" size="0.875rem" />
+        } @else {
+          <span aria-hidden="true" class="moe-dropdown__tree-chevron-placeholder"></span>
+        }
+        <span [class.moe-dropdown__option-label--wrap]="row.item.wrapLabel"
+              class="moe-dropdown__option-label">
+          @for (part of optionLabelParts(row.item.label); track $index) {
+            @if (part.highlighted) {
+              <mark class="moe-dropdown__match">{{ part.text }}</mark>
+            } @else {
+              {{ part.text }}
+            }
+          }
+        </span>
+        @if (isSelected(row.item)) {
+          <ng-icon aria-hidden="true" class="moe-dropdown__option-check"
+                   name="tablerCheck" size="0.875rem" strokeWidth="2.25" />
+        }
+      </div>
+      @if (row.expanded) {
+        <div class="moe-dropdown__tree-children" role="group">
+          <ng-container
+            [ngTemplateOutletContext]="{ $implicit: row.children }"
+            [ngTemplateOutlet]="treeNodes"
+          />
+        </div>
+      }
+    </div>
+  }
+</ng-template>

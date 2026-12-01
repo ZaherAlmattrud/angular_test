@@ -1,0 +1,529 @@
+<div
+  class="moe-date-picker"
+  [dir]="direction"
+>
+  @if (label) {
+    <label
+      class="moe-date-picker__label"
+      [class.moe-date-picker__label--sm]="size === 'sm'"
+      [class.moe-date-picker__label--md]="size === 'md'"
+      [class.moe-date-picker__label--lg]="size === 'lg'"
+      [for]="inputId"
+    >
+      {{ label }}
+
+      @if (required) {
+        <span
+          class="moe-date-picker__required"
+          aria-hidden="true"
+        >
+          *
+        </span>
+      }
+    </label>
+  }
+
+  <div
+    cdkOverlayOrigin
+    #calendarOrigin="cdkOverlayOrigin"
+    class="moe-date-picker__control"
+    [class.moe-date-picker__control--sm]="size === 'sm'"
+    [class.moe-date-picker__control--md]="size === 'md'"
+    [class.moe-date-picker__control--lg]="size === 'lg'"
+    [class.is-open]="opened"
+    [class.is-invalid]="invalid"
+    [class.is-disabled]="isDisabled"
+    [class.is-readonly]="readonly"
+  >
+    <input
+      #dateInput
+      class="moe-date-picker__native"
+      type="text"
+      [id]="inputId"
+      [attr.name]="name || null"
+      [attr.placeholder]="resolvedPlaceholder"
+      [attr.aria-label]="ariaLabel || null"
+      [attr.aria-invalid]="invalid ? 'true' : null"
+      [attr.aria-describedby]="ariaDescribedBy"
+      [attr.aria-required]="required ? 'true' : null"
+      [attr.aria-readonly]="readonly ? 'true' : null"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="opened"
+      [attr.aria-controls]="opened ? calendarId : null"
+      [required]="required"
+      [disabled]="isDisabled"
+      [readOnly]="true"
+      [value]="displayValue"
+      (keydown)="handleTriggerKeydown($event)"
+      (blur)="markTouched()"
+    />
+
+    @if (
+      clearable &&
+      selectedDate &&
+      !readonly
+      ) {
+      <button
+        type="button"
+        class="
+          moe-date-picker__action
+          moe-date-picker__action--clear
+        "
+        [attr.aria-label]="text.clear"
+        [disabled]="isDisabled"
+        (click)="clearValue($event)"
+      >
+        <ng-icon
+          name="tablerX"
+          strokeWidth="2"
+          aria-hidden="true"
+        />
+      </button>
+    }
+
+    <button
+      type="button"
+      class="
+        moe-date-picker__action
+        moe-date-picker__action--calendar
+      "
+      [attr.aria-label]="text.openCalendar"
+      [attr.aria-expanded]="opened"
+      [disabled]="isDisabled || readonly"
+      (click)="toggleCalendar($event)"
+    >
+      <ng-icon
+        name="tablerCalendar"
+        strokeWidth="2"
+        aria-hidden="true"
+      />
+    </button>
+  </div>
+
+  @if (
+    invalid &&
+    errorMessage
+    ) {
+    <p
+      class="
+        moe-date-picker__message
+        moe-date-picker__message--error
+      "
+      [id]="errorId"
+    >
+      {{ errorMessage }}
+    </p>
+  } @else if (hint) {
+    <p
+      class="moe-date-picker__message"
+      [id]="hintId"
+    >
+      {{ hint }}
+    </p>
+  }
+  <ng-template
+    cdkConnectedOverlay
+    [cdkConnectedOverlayOrigin]="calendarOrigin"
+    [cdkConnectedOverlayOpen]="opened"
+    [cdkConnectedOverlayPositions]="overlayPositions"
+    [cdkConnectedOverlayScrollStrategy]="overlayScrollStrategy"
+    [cdkConnectedOverlayHasBackdrop]="false"
+    [cdkConnectedOverlayPush]="false"
+    [cdkConnectedOverlayLockPosition]="false"
+    [cdkConnectedOverlayFlexibleDimensions]="false"
+    [cdkConnectedOverlayGrowAfterOpen]="false"
+    [cdkConnectedOverlayViewportMargin]="8"
+    (attach)="handleOverlayAttached()"
+    (overlayOutsideClick)="handleOutsideClick($event)"
+    (overlayKeydown)="handleOverlayKeydown($event)"
+    (detach)="handleOverlayDetached()"
+  >
+    <section
+      #calendarPanel
+      class="moe-date-picker__calendar"
+      [class.moe-date-picker__calendar--year]="
+        selectionMode === 'year'
+      "
+      [id]="calendarId"
+      [attr.dir]="direction"
+      role="dialog"
+      [attr.aria-label]="resolvedDialogAriaLabel"
+    >
+      @if (
+        selectionMode === 'year'
+        ) {
+        <header
+          class="moe-date-picker__year-header"
+        >
+          {{ text.selectYear }}
+        </header>
+
+        <div
+          class="moe-date-picker__years"
+          role="listbox"
+          [attr.aria-label]="text.selectYear"
+        >
+          @for (
+            year of yearOptions;
+            track year.value
+            ) {
+            <button
+              type="button"
+              class="moe-date-picker__year"
+              role="option"
+              tabindex="-1"
+              [attr.data-year]="year.value"
+              [attr.aria-current]="
+                year.value ===
+                viewYear
+                  ? 'date'
+                  : null
+              "
+              [attr.aria-selected]="
+                selectedDate?.getFullYear() ===
+                year.value
+              "
+              [class.is-current]="
+                year.value ===
+                viewYear
+              "
+              [class.is-selected]="
+                selectedDate?.getFullYear() ===
+                year.value
+              "
+              (click)="selectYear(year.value)"
+              (keydown)="
+                handleYearKeydown(
+                  $event,
+                  year.value
+                )
+              "
+            >
+              {{ year.label }}
+            </button>
+          }
+        </div>
+      } @else {
+        <header
+          class="moe-date-picker__calendar-header"
+        >
+          <button
+            type="button"
+            class="moe-date-picker__nav-button"
+            [attr.aria-label]="text.previousMonth"
+            [disabled]="!canNavigateMonth(-1)"
+            (click)="changeMonth(-1)"
+          >
+            <ng-icon
+              [name]="
+                direction === 'rtl'
+                  ? 'tablerChevronRight'
+                  : 'tablerChevronLeft'
+              "
+              strokeWidth="2"
+              aria-hidden="true"
+            />
+          </button>
+          <div
+            class="moe-date-picker__period-selectors"
+            [attr.aria-label]="monthTitle"
+            aria-live="polite"
+          >
+            <!-- Month -->
+            <div class="moe-date-picker__period">
+              <button
+                type="button"
+                class="moe-date-picker__period-trigger"
+                data-period-trigger="month"
+                aria-haspopup="listbox"
+                [attr.aria-expanded]="periodMenu === 'month'"
+                [attr.aria-controls]="
+        periodMenu === 'month'
+          ? calendarId + '-month-listbox'
+          : null
+      "
+                [attr.aria-label]="text.selectMonth"
+                (click)="togglePeriodMenu('month')"
+                (keydown)="handlePeriodTriggerKeydown($event, 'month')"
+              >
+      <span class="moe-date-picker__period-value">
+        {{ viewMonthLabel }}
+      </span>
+
+                <ng-icon
+                  class="moe-date-picker__period-chevron"
+                  name="tablerChevronDown"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                />
+              </button>
+
+              @if (periodMenu === 'month') {
+                <div
+                  class="
+          moe-date-picker__period-menu
+          moe-date-picker__period-menu--month
+        "
+                  [id]="calendarId + '-month-listbox'"
+                  role="listbox"
+                  [attr.aria-label]="text.selectMonth"
+                >
+                  @for (
+                    month of monthOptions;
+                    track month.value
+                    ) {
+                    <button
+                      type="button"
+                      class="moe-date-picker__period-option"
+                      role="option"
+                      tabindex="-1"
+                      data-period-option="month"
+                      [attr.data-period-value]="month.value"
+                      [attr.aria-selected]="month.value === viewMonth"
+                      [class.is-selected]="month.value === viewMonth"
+                      [disabled]="month.disabled"
+                      (click)="
+              selectDisplayedPeriod(
+                'month',
+                month.value
+              )
+            "
+                      (keydown)="
+              handlePeriodOptionKeydown(
+                $event,
+                'month',
+                month.value
+              )
+            "
+                    >
+            <span class="moe-date-picker__period-option-label">
+              {{ month.label }}
+            </span>
+
+                      @if (month.value === viewMonth) {
+                        <ng-icon
+                          class="moe-date-picker__period-check"
+                          name="tablerCheck"
+                          strokeWidth="2.25"
+                          aria-hidden="true"
+                        />
+                      }
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Year -->
+            <div
+              class="
+      moe-date-picker__period
+      moe-date-picker__period--year
+    "
+            >
+              <button
+                type="button"
+                class="moe-date-picker__period-trigger"
+                data-period-trigger="year"
+                aria-haspopup="listbox"
+                [attr.aria-expanded]="periodMenu === 'year'"
+                [attr.aria-controls]="
+        periodMenu === 'year'
+          ? calendarId + '-year-listbox'
+          : null
+      "
+                [attr.aria-label]="text.selectYear"
+                (click)="togglePeriodMenu('year')"
+                (keydown)="handlePeriodTriggerKeydown($event, 'year')"
+              >
+      <span
+        class="
+          moe-date-picker__period-value
+          moe-date-picker__period-value--year
+        "
+      >
+        {{ viewYearLabel }}
+      </span>
+
+                <ng-icon
+                  class="moe-date-picker__period-chevron"
+                  name="tablerChevronDown"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                />
+              </button>
+
+              @if (periodMenu === 'year') {
+                <div
+                  class="
+          moe-date-picker__period-menu
+          moe-date-picker__period-menu--year
+        "
+                  [id]="calendarId + '-year-listbox'"
+                  role="listbox"
+                  [attr.aria-label]="text.selectYear"
+                >
+                  @for (
+                    year of yearOptions;
+                    track year.value
+                    ) {
+                    <button
+                      type="button"
+                      class="moe-date-picker__period-option"
+                      role="option"
+                      tabindex="-1"
+                      data-period-option="year"
+                      [attr.data-period-value]="year.value"
+                      [attr.aria-selected]="year.value === viewYear"
+                      [class.is-selected]="year.value === viewYear"
+                      (click)="
+              selectDisplayedPeriod(
+                'year',
+                year.value
+              )
+            "
+                      (keydown)="
+              handlePeriodOptionKeydown(
+                $event,
+                'year',
+                year.value
+              )
+            "
+                    >
+            <span class="moe-date-picker__period-option-label">
+              {{ year.label }}
+            </span>
+
+                      @if (year.value === viewYear) {
+                        <ng-icon
+                          class="moe-date-picker__period-check"
+                          name="tablerCheck"
+                          strokeWidth="2.25"
+                          aria-hidden="true"
+                        />
+                      }
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="moe-date-picker__nav-button"
+            [attr.aria-label]="text.nextMonth"
+            [disabled]="!canNavigateMonth(1)"
+            (click)="changeMonth(1)"
+          >
+            <ng-icon
+              [name]="
+                direction === 'rtl'
+                  ? 'tablerChevronLeft'
+                  : 'tablerChevronRight'
+              "
+              strokeWidth="2"
+              aria-hidden="true"
+            />
+          </button>
+        </header>
+
+        <div
+          class="moe-date-picker__weekdays"
+          role="row"
+        >
+          @for (
+            weekday of weekdayLabels;
+            track $index
+            ) {
+            <span
+              class="moe-date-picker__weekday"
+              role="columnheader"
+            >
+              {{ weekday }}
+            </span>
+          }
+        </div>
+
+        <div
+          class="moe-date-picker__days"
+          role="grid"
+          [attr.aria-label]="monthTitle"
+        >
+          @for (
+            day of calendarDays;
+            track day.iso
+            ) {
+            <button
+              type="button"
+              class="moe-date-picker__day"
+              role="gridcell"
+              tabindex="-1"
+              [attr.data-date]="day.iso"
+              [attr.aria-label]="day.ariaLabel"
+              [attr.aria-selected]="day.isSelected"
+              [attr.aria-current]="
+                day.isToday
+                  ? 'date'
+                  : null
+              "
+              [disabled]="day.disabled"
+              [class.is-outside]="
+                !day.inCurrentMonth
+              "
+              [class.is-today]="day.isToday"
+              [class.is-selected]="day.isSelected"
+              (click)="selectDate(day.date)"
+              (keydown)="
+                handleDayKeydown(
+                  $event,
+                  day.date
+                )
+              "
+            >
+              {{ day.number }}
+            </button>
+          }
+        </div>
+
+        <footer
+          class="moe-date-picker__calendar-footer"
+        >
+          @if (clearable) {
+            <button
+              type="button"
+              class="
+                moe-date-picker__footer-action
+                moe-date-picker__footer-action--quiet
+              "
+              [disabled]="
+                !selectedDate ||
+                readonly
+              "
+              (click)="clearValue()"
+            >
+              {{ text.clear }}
+            </button>
+          } @else {
+            <span></span>
+          }
+
+          <button
+            type="button"
+            class="
+              moe-date-picker__footer-action
+              moe-date-picker__footer-action--primary
+            "
+            [disabled]="
+              todayDisabled ||
+              readonly
+            "
+            (click)="selectToday()"
+          >
+            {{ text.today }}
+          </button>
+        </footer>
+      }
+    </section>
+  </ng-template>
+</div>

@@ -1,0 +1,23 @@
+<div class="relative flex h-full w-full min-w-0 items-center gap-2 px-(--app-page-padding)">
+  <button
+    type="button"
+    class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-foreground-muted transition-colors hover:border-border-subtle hover:bg-surface-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring xl:hidden"
+    aria-label="فتح القائمة الرئيسية"
+    aria-controls="sidebar"
+    [attr.aria-expanded]="drawerOpen()"
+    (click)="openDrawer.emit()"
+  >
+    <ng-icon name="tablerMenu2" size="1.25rem" aria-hidden="true" />
+  </button>
+
+  <a class="flex min-w-0 items-center xl:hidden" routerLink="/" aria-label="وزارة الطاقة - الرئيسية">
+    <img
+      class="h-10 w-auto max-w-[min(220px,65vw)] object-contain"
+      src="/assets/brand/logos/h-logo.webp"
+      alt="وزارة الطاقة"
+    />
+  </a>
+  <span class="hidden text-sm font-medium text-foreground xl:block">وزارة الطاقة</span>
+
+  <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,light-dark(var(--primary),var(--secondary))_45%,transparent),transparent)]"></span>
+</div>

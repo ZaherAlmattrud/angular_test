@@ -1,0 +1,305 @@
+<svg
+  width="420"
+  height="260"
+  viewBox="0 0 420 260"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="remoteUnavailableTitle"
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id="remoteUnavailableTitle">
+    Remote module unavailable
+  </title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --server-surface: #ffffff;
+      --server-surface-muted: #edebe0;
+      --server-border: #b7b0a6;
+      --server-line: #d8d3c9;
+
+      --indicator-ring: #1a1a1b;
+      --indicator-fill: #054239;
+
+      --warning-fill: #fcd34d;
+      --warning-border: #b45309;
+      --warning-symbol: #1a1a1b;
+
+      --ground: #d8d3c9;
+      --shadow: rgba(18, 18, 19, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --server-surface: #282829;
+        --server-surface-muted: #3d3d3e;
+        --server-border: #737374;
+        --server-line: #555556;
+
+        --indicator-ring: #e8e8e9;
+        --indicator-fill: #428177;
+
+        --warning-fill: #fcd34d;
+        --warning-border: #d97706;
+        --warning-symbol: #121213;
+
+        --ground: #3d3d3e;
+        --shadow: rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    .server-surface {
+      fill: var(--server-surface);
+    }
+
+    .server-muted {
+      fill: var(--server-surface-muted);
+    }
+
+    .server-border {
+      stroke: var(--server-border);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .server-line {
+      stroke: var(--server-line);
+      stroke-linecap: round;
+    }
+
+    .indicator-ring {
+      fill: var(--indicator-ring);
+    }
+
+    .indicator-fill {
+      fill: var(--indicator-fill);
+    }
+
+    .warning-fill {
+      fill: var(--warning-fill);
+    }
+
+    .warning-border {
+      stroke: var(--warning-border);
+      stroke-linejoin: round;
+    }
+
+    .warning-symbol {
+      fill: var(--warning-symbol);
+      stroke: var(--warning-symbol);
+      stroke-linecap: round;
+    }
+
+    .shadow {
+      filter: drop-shadow(0 10px 16px var(--shadow));
+    }
+  </style>
+
+  <!-- Ground shadow -->
+  <ellipse
+    cx="210"
+    cy="229"
+    rx="164"
+    ry="7"
+    fill="var(--ground)"
+    opacity="0.55"
+  />
+
+  <!-- Server rack -->
+  <g class="shadow">
+    <!-- First server -->
+    <rect
+      x="48"
+      y="35"
+      width="235"
+      height="55"
+      rx="11"
+      class="server-surface"
+    />
+
+    <rect
+      x="48"
+      y="35"
+      width="235"
+      height="55"
+      rx="11"
+      fill="none"
+      class="server-border"
+      stroke-width="2"
+    />
+
+    <path
+      d="M59 36V89"
+      class="server-line"
+      stroke-width="9"
+      opacity="0.55"
+    />
+
+    <circle
+      cx="83"
+      cy="62.5"
+      r="13"
+      class="indicator-ring"
+    />
+
+    <circle
+      cx="83"
+      cy="62.5"
+      r="6"
+      class="indicator-fill"
+    />
+
+    <path
+      d="M120 62.5H251"
+      class="server-line"
+      stroke-width="7"
+    />
+
+    <!-- Second server -->
+    <rect
+      x="48"
+      y="97"
+      width="235"
+      height="55"
+      rx="11"
+      class="server-surface"
+    />
+
+    <rect
+      x="48"
+      y="97"
+      width="235"
+      height="55"
+      rx="11"
+      fill="none"
+      class="server-border"
+      stroke-width="2"
+    />
+
+    <path
+      d="M59 98V151"
+      class="server-line"
+      stroke-width="9"
+      opacity="0.55"
+    />
+
+    <circle
+      cx="83"
+      cy="124.5"
+      r="13"
+      class="indicator-ring"
+    />
+
+    <circle
+      cx="83"
+      cy="124.5"
+      r="6"
+      class="indicator-fill"
+    />
+
+    <path
+      d="M120 124.5H251"
+      class="server-line"
+      stroke-width="7"
+    />
+
+    <!-- Third server -->
+    <rect
+      x="48"
+      y="159"
+      width="235"
+      height="55"
+      rx="11"
+      class="server-surface"
+    />
+
+    <rect
+      x="48"
+      y="159"
+      width="235"
+      height="55"
+      rx="11"
+      fill="none"
+      class="server-border"
+      stroke-width="2"
+    />
+
+    <path
+      d="M59 160V213"
+      class="server-line"
+      stroke-width="9"
+      opacity="0.55"
+    />
+
+    <circle
+      cx="83"
+      cy="186.5"
+      r="13"
+      class="indicator-ring"
+    />
+
+    <circle
+      cx="83"
+      cy="186.5"
+      r="6"
+      class="indicator-fill"
+    />
+
+    <path
+      d="M120 186.5H194"
+      class="server-line"
+      stroke-width="7"
+    />
+  </g>
+
+  <!-- Warning triangle -->
+  <g class="shadow">
+    <path
+      d="
+        M289 109
+        C294 100 307 100 312 109
+        L382 219
+        C388 229 381 241 369 241
+        H232
+        C220 241 213 229 219 219
+        L289 109
+        Z
+      "
+      class="warning-fill"
+    />
+
+    <path
+      d="
+        M289 109
+        C294 100 307 100 312 109
+        L382 219
+        C388 229 381 241 369 241
+        H232
+        C220 241 213 229 219 219
+        L289 109
+        Z
+      "
+      fill="none"
+      class="warning-border"
+      stroke-width="5"
+    />
+
+    <!-- Exclamation -->
+    <path
+      d="M301 145V192"
+      class="warning-symbol"
+      stroke-width="9"
+    />
+
+    <circle
+      cx="301"
+      cy="215"
+      r="6"
+      class="warning-symbol"
+      stroke="none"
+    />
+  </g>
+</svg>

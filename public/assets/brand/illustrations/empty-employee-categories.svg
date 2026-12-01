@@ -1,0 +1,413 @@
+<svg
+  width="420"
+  height="280"
+  viewBox="0 0 420 280"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="emptyEmployeeCategoriesTitle"
+  preserveAspectRatio="xMidYMid meet"
+>
+  <title id="emptyEmployeeCategoriesTitle">
+    No matching employee categories
+  </title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --illustration-blob: #fbfaf5;
+
+      --illustration-surface: #ffffff;
+      --illustration-surface-muted: #edebe0;
+      --illustration-surface-sunken: #f3f1ed;
+
+      --illustration-border: #d8d3c9;
+      --illustration-border-strong: #b7b0a6;
+
+      --illustration-primary: #054239;
+      --illustration-primary-soft: #135349;
+      --illustration-primary-muted: #689f93;
+
+      --illustration-wheat: #d6cba9;
+      --illustration-muted: #737374;
+      --illustration-on-primary: #ffffff;
+
+      --illustration-shadow: rgba(18, 18, 19, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --illustration-blob: #1a1a1b;
+
+        --illustration-surface: #282829;
+        --illustration-surface-muted: #3d3d3e;
+        --illustration-surface-sunken: #121213;
+
+        --illustration-border: #555556;
+        --illustration-border-strong: #737374;
+
+        --illustration-primary: #24685c;
+        --illustration-primary-soft: #428177;
+        --illustration-primary-muted: #689f93;
+
+        --illustration-wheat: #77694c;
+        --illustration-muted: #bfbfc0;
+        --illustration-on-primary: #f5f5f5;
+
+        --illustration-shadow: rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    .blob {
+      fill: var(--illustration-blob);
+    }
+
+    .surface {
+      fill: var(--illustration-surface);
+    }
+
+    .surface-muted {
+      fill: var(--illustration-surface-muted);
+    }
+
+    .surface-sunken {
+      fill: var(--illustration-surface-sunken);
+    }
+
+    .primary {
+      fill: var(--illustration-primary);
+    }
+
+    .primary-soft {
+      fill: var(--illustration-primary-soft);
+    }
+
+    .primary-muted {
+      fill: var(--illustration-primary-muted);
+    }
+
+    .wheat {
+      fill: var(--illustration-wheat);
+    }
+
+    .muted {
+      fill: var(--illustration-muted);
+    }
+
+    .on-primary {
+      fill: var(--illustration-on-primary);
+    }
+
+    .border {
+      stroke: var(--illustration-border);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .border-strong {
+      stroke: var(--illustration-border-strong);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .primary-stroke {
+      stroke: var(--illustration-primary);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .shadow {
+      filter: drop-shadow(
+        0 10px 18px var(--illustration-shadow)
+      );
+    }
+  </style>
+
+
+  <!-- Folder back -->
+  <g class="shadow">
+    <path
+      d="
+        M88 116
+        C88 105 97 96 108 96
+        H172
+        C176 96 180 97 183 100
+        L203 116
+        H318
+        C329 116 338 125 338 136
+        V168
+        H88
+        V116
+        Z
+      "
+      class="surface-muted"
+    />
+
+    <path
+      d="
+        M88 116
+        C88 105 97 96 108 96
+        H172
+        C176 96 180 97 183 100
+        L203 116
+        H318
+        C329 116 338 125 338 136
+        V168
+        H88
+        V116
+        Z
+      "
+      fill="none"
+      class="border-strong"
+      stroke-width="2"
+    />
+  </g>
+
+  <!-- Folder front -->
+  <g class="shadow">
+    <path
+      d="
+        M76 137
+        C74 127 82 118 92 118
+        H329
+        C339 118 347 127 345 137
+        L332 222
+        C331 231 323 238 314 238
+        H107
+        C98 238 90 231 89 222
+        L76 137
+        Z
+      "
+      class="surface"
+    />
+
+    <path
+      d="
+        M76 137
+        C74 127 82 118 92 118
+        H329
+        C339 118 347 127 345 137
+        L332 222
+        C331 231 323 238 314 238
+        H107
+        C98 238 90 231 89 222
+        L76 137
+        Z
+      "
+      fill="none"
+      class="border-strong"
+      stroke-width="2"
+    />
+
+    <!-- Minimal folder content lines -->
+    <rect
+      x="111"
+      y="187"
+      width="72"
+      height="9"
+      rx="4.5"
+      class="surface-muted"
+    />
+
+    <rect
+      x="111"
+      y="204"
+      width="52"
+      height="9"
+      rx="4.5"
+      class="surface-muted"
+    />
+  </g>
+
+  <!-- Employee-category badge -->
+  <g class="shadow">
+    <circle
+      cx="210"
+      cy="92"
+      r="48"
+      class="surface"
+    />
+
+    <circle
+      cx="210"
+      cy="92"
+      r="48"
+      fill="none"
+      class="border-strong"
+      stroke-width="2"
+    />
+
+    <!-- Small category marker -->
+    <rect
+      x="184"
+      y="53"
+      width="52"
+      height="9"
+      rx="4.5"
+      class="surface-sunken"
+    />
+
+    <!-- Left employee -->
+    <circle
+      cx="185"
+      cy="89"
+      r="7"
+      class="primary-soft"
+    />
+
+    <path
+      d="
+        M174 106
+        C174 100 179 95 185 95
+        C191 95 196 100 196 106
+        V109
+        H174
+        V106
+        Z
+      "
+      class="primary-soft"
+    />
+
+    <!-- Main employee -->
+    <circle
+      cx="210"
+      cy="79"
+      r="9"
+      class="primary"
+    />
+
+    <path
+      d="
+        M196 102
+        C196 94 202 88 210 88
+        C218 88 224 94 224 102
+        V106
+        H196
+        V102
+        Z
+      "
+      class="primary"
+    />
+
+    <!-- Right employee -->
+    <circle
+      cx="235"
+      cy="89"
+      r="7"
+      class="primary-muted"
+    />
+
+    <path
+      d="
+        M224 106
+        C224 100 229 95 235 95
+        C241 95 246 100 246 106
+        V109
+        H224
+        V106
+        Z
+      "
+      class="primary-muted"
+    />
+  </g>
+
+  <!-- Magnifying glass -->
+  <g class="shadow">
+    <circle
+      cx="286"
+      cy="181"
+      r="52"
+      class="surface-sunken"
+    />
+
+    <circle
+      cx="286"
+      cy="181"
+      r="52"
+      fill="none"
+      class="primary-stroke"
+      stroke-width="8"
+    />
+
+    <!-- Small employee category card inside lens -->
+    <rect
+      x="256"
+      y="157"
+      width="60"
+      height="47"
+      rx="12"
+      class="surface"
+    />
+
+    <rect
+      x="256"
+      y="157"
+      width="60"
+      height="47"
+      rx="12"
+      fill="none"
+      class="border"
+      stroke-width="1.5"
+    />
+
+    <circle
+      cx="274"
+      cy="174"
+      r="6"
+      class="primary-soft"
+    />
+
+    <path
+      d="
+        M265 188
+        C265 183 269 179 274 179
+        C279 179 283 183 283 188
+        V190
+        H265
+        V188
+        Z
+      "
+      class="primary-soft"
+    />
+
+    <rect
+      x="291"
+      y="170"
+      width="16"
+      height="6"
+      rx="3"
+      class="surface-muted"
+    />
+
+    <rect
+      x="291"
+      y="183"
+      width="12"
+      height="6"
+      rx="3"
+      class="surface-muted"
+    />
+
+    <!-- Handle -->
+    <path
+      d="M323 218L348 243"
+      class="primary-stroke"
+      stroke-width="8"
+    />
+
+    <path
+      d="
+        M340 234
+        C344 230 350 230 354 234
+        L367 247
+        C371 251 371 257 367 261
+        C363 265 357 265 353 261
+        L340 248
+        C336 244 336 238 340 234
+        Z
+      "
+      class="primary"
+    />
+  </g>
+</svg>

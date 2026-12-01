@@ -1,0 +1,100 @@
+@if (label) {
+<label
+  class="moe-input__label"
+  [class.moe-input__label--sm]="size === 'sm'"
+  [class.moe-input__label--md]="size === 'md'"
+  [class.moe-input__label--lg]="size === 'lg'"
+  [for]="inputId"
+>
+  <span>{{ label }}</span>
+  @if (required) {
+  <span class="moe-input__required" aria-hidden="true">*</span>
+  }
+</label>
+}
+
+<div
+  class="moe-input__control"
+  [class.moe-input__control--sm]="size === 'sm'"
+  [class.moe-input__control--md]="size === 'md'"
+  [class.moe-input__control--lg]="size === 'lg'"
+  [class.is-invalid]="invalid"
+  [class.is-disabled]="isDisabled"
+  [class.is-readonly]="readonly"
+>
+  <span class="moe-input__addon moe-input__addon--prefix">
+    <ng-content select="[moeInputPrefix]" />
+  </span>
+
+  <input
+    class="moe-input__native"
+    [id]="inputId"
+    [attr.type]="resolvedType"
+    [attr.name]="name || null"
+    [attr.dir]="inputDirection"
+    [attr.inputmode]="resolvedInputMode"
+    [attr.autocomplete]="autocomplete || null"
+    [attr.placeholder]="placeholder || null"
+    [attr.pattern]="pattern || null"
+    [attr.title]="title || null"
+    [attr.aria-label]="ariaLabel || null"
+    [attr.aria-invalid]="invalid ? 'true' : null"
+    [attr.aria-required]="required ? 'true' : null"
+    [attr.aria-readonly]="readonly ? 'true' : null"
+    [attr.aria-describedby]="ariaDescribedBy"
+    [attr.minlength]="minLength"
+    [attr.maxlength]="maxLength"
+    [attr.min]="min"
+    [attr.max]="max"
+    [attr.step]="step"
+    [required]="required"
+    [readOnly]="readonly"
+    [disabled]="isDisabled"
+    [value]="displayValue"
+    (focus)="handleFocus()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+  />
+
+  @if (showPasswordToggle && type === 'password') {
+  <button
+    class="moe-input__action"
+    type="button"
+    [attr.aria-label]="passwordToggleLabel"
+    [attr.aria-pressed]="passwordVisible"
+    [disabled]="isDisabled"
+    (click)="togglePasswordVisibility()"
+  >
+    <ng-icon
+      [name]="passwordVisible ? 'tablerEyeOff' : 'tablerEye'"
+      strokeWidth="2"
+      aria-hidden="true"
+    />
+  </button>
+  } @else if (showClearAction) {
+  <button
+    class="moe-input__action"
+    type="button"
+    [attr.aria-label]="clearLabel"
+    [disabled]="isDisabled || readonly"
+    (click)="clearValue()"
+  >
+    <ng-icon name="tablerX" strokeWidth="2.25" aria-hidden="true" />
+  </button>
+  }
+
+  <span class="moe-input__addon moe-input__addon--suffix">
+    <ng-content select="[moeInputSuffix]" />
+  </span>
+</div>
+@if (invalid && errorMessage) {
+<div class="moe-input__messages">
+  <p class="moe-input__message moe-input__message--error" [id]="errorId">
+    {{ errorMessage }}
+  </p>
+</div>
+} @else if (hint) {
+<div class="moe-input__messages">
+  <p class="moe-input__message" [id]="hintId">{{ hint }}</p>
+</div>
+}

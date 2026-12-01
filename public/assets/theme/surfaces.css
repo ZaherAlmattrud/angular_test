@@ -1,0 +1,163 @@
+/* Page, panel, text, and border semantics. */
+
+@theme inline {
+    /* ------------------------------------------------------------------------
+       SEMANTIC SURFACES
+       ------------------------------------------------------------------------ */
+    --color-background: var(--background);
+
+    --color-surface: var(--surface);
+    --color-surface-subtle: var(--surface-subtle);
+    --color-surface-muted: var(--surface-muted);
+    --color-surface-elevated: var(--surface-elevated);
+    --color-surface-raised: var(--surface-raised);
+    --color-surface-sunken: var(--surface-sunken);
+    --color-surface-inverse: var(--surface-inverse);
+    --color-surface-hover: var(--surface-hover);
+    --color-surface-active: var(--surface-active);
+    --color-scrim: var(--scrim);
+    --color-dialog-backdrop: var(--dialog-backdrop);
+
+    --color-skeleton: var(--skeleton);
+    --color-skeleton-highlight: var(--skeleton-highlight);
+
+    --color-card: var(--card);
+    --color-card-hover: var(--card-hover);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    /* ------------------------------------------------------------------------
+       SEMANTIC TEXT
+       ------------------------------------------------------------------------ */
+    --color-foreground: var(--foreground);
+    --color-foreground-muted: var(--foreground-muted);
+    --color-foreground-subtle: var(--foreground-subtle);
+    --color-foreground-inverse: var(--foreground-inverse);
+    --color-foreground-disabled: var(--foreground-disabled);
+    --color-foreground-placeholder: var(--foreground-placeholder);
+
+    --color-muted: var(--muted);
+    --color-muted-hover: var(--muted-hover);
+    --color-muted-active: var(--muted-active);
+    --color-muted-foreground: var(--muted-foreground);
+
+
+    /* ------------------------------------------------------------------------
+       BORDERS / INPUT / FOCUS
+       ------------------------------------------------------------------------ */
+    --color-border: var(--border);
+    --color-border-subtle: var(--border-subtle);
+    --color-border-strong: var(--border-strong);
+    /* Semantic brand-aware border */
+    --color-border-accent: var(--border-accent);
+    /* Independent neutral treatment and shared shorthand utilities. */
+    --color-neutral-surface: var(--color-white); /* #FFFFFF */
+    --color-neutral-surface-muted: var(--color-neutral-50);
+    --color-neutral-line: oklch(0.924940 0 0); /* #E6E6E6 */
+    --color-neutral-foreground: oklch(0.204627 0 0); /* #171717 */
+    --color-neutral-foreground-muted: var(--color-neutral-600);
+
+    /* Theme shorthand utilities. Use foreground-muted for muted text;
+       muted is a surface color. */
+    --color-line: var(--border);
+    --color-line-subtle: var(--border-subtle);
+    --color-line-strong: var(--border-strong);
+    --color-subtle: var(--foreground-subtle);
+    --color-inverse: var(--foreground-inverse);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: var(--color-white);
+    --surface: var(--color-white);
+    --surface-subtle: color-mix(
+      in oklab,
+      var(--color-neutral-50) 15%,
+      var(--color-neutral-100)
+    );
+    --surface-muted: var(--color-neutral-100);
+    --surface-elevated: var(--color-white);
+    --surface-raised: var(--color-white);
+    --surface-sunken: var(--color-neutral-50);
+    --surface-inverse: var(--color-neutral-900);
+    --surface-hover: color-mix(in oklab, var(--surface) 95%, var(--foreground));
+    --surface-active: color-mix(
+      in oklab,
+      var(--surface) 90%,
+      var(--foreground)
+    );
+    --scrim: color-mix(in oklab, var(--color-neutral-950) 32%, transparent);
+    --dialog-backdrop: color-mix(in oklab, var(--surface) 12%, transparent);
+    --dialog-backdrop-blur: 6px;
+    --card: var(--surface);
+    --card-hover: color-mix(in oklab, var(--card) 95%, var(--foreground));
+    --card-foreground: var(--foreground);
+    --popover: var(--surface-elevated);
+    --popover-foreground: var(--foreground);
+    --foreground: var(--color-neutral-900);
+    --foreground-muted: var(--color-neutral-600);
+    --foreground-subtle: var(--color-neutral-500);
+    --foreground-disabled: var(--color-neutral-400);
+    --foreground-placeholder: var(--color-neutral-500);
+    --foreground-inverse: var(--color-white);
+    --muted: var(--surface-muted);
+    --muted-hover: color-mix(in oklab, var(--muted) 92%, var(--foreground));
+    --muted-active: color-mix(in oklab, var(--muted) 86%, var(--foreground));
+    --muted-foreground: var(--color-neutral-600);
+    --border: var(--color-neutral-200);
+    --border-subtle: var(--color-neutral-100);
+    --border-strong: var(--color-neutral-300);
+    --border-accent: var(--color-forest-500);
+    --skeleton: var(--color-neutral-200);
+    --skeleton-highlight: var(--color-neutral-50);
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --background: var(--color-neutral-900);
+    --surface: var(--color-neutral-900);
+    --surface-subtle: color-mix(
+      in oklab,
+      var(--color-neutral-900) 15%,
+      var(--color-neutral-800)
+    );
+    --surface-muted: var(--color-neutral-800);
+    --surface-elevated: var(--color-neutral-800);
+    --surface-raised: var(--color-neutral-800);
+    --surface-sunken: var(--color-neutral-950);
+    --surface-inverse: var(--color-neutral-50);
+    --surface-hover: color-mix(in oklab, var(--surface) 95%, var(--foreground));
+    --surface-active: color-mix(
+      in oklab,
+      var(--surface) 90%,
+      var(--foreground)
+    );
+    --scrim: color-mix(in oklab, var(--color-neutral-950) 56%, transparent);
+    --dialog-backdrop: color-mix(in oklab, var(--surface) 12%, transparent);
+    --dialog-backdrop-blur: 6px;
+    --card: var(--surface);
+    --card-hover: color-mix(in oklab, var(--card) 95%, var(--foreground));
+    --card-foreground: var(--foreground);
+    --popover: var(--surface-elevated);
+    --popover-foreground: var(--foreground);
+    --foreground: var(--color-neutral-100);
+    --foreground-muted: var(--color-neutral-300);
+    --foreground-subtle: var(--color-neutral-400);
+    --foreground-disabled: var(--color-neutral-500);
+    --foreground-placeholder: var(--color-neutral-400);
+    --foreground-inverse: var(--color-neutral-900);
+    --muted: var(--surface-muted);
+    --muted-hover: color-mix(in oklab, var(--muted) 92%, var(--foreground));
+    --muted-active: color-mix(in oklab, var(--muted) 86%, var(--foreground));
+    --muted-foreground: var(--color-neutral-300);
+    --border: var(--color-neutral-700);
+    --border-subtle: var(--color-neutral-800);
+    --border-strong: var(--color-neutral-600);
+    --border-accent: var(--color-wheat-500);
+    --skeleton: var(--color-neutral-700);
+    --skeleton-highlight: var(--color-neutral-600);
+  }
+}

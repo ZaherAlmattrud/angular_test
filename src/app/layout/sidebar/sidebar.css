@@ -1,0 +1,506 @@
+:host {
+  --sidebar-expanded-width: var(
+          --app-sidebar-expanded-width,
+          17.5rem
+  );
+
+  --sidebar-collapsed-width: var(
+          --app-sidebar-collapsed-width,
+          4rem
+  );
+
+  --sidebar-hidden-translate: -105%;
+  --sidebar-toggle-translate: 50%;
+
+  /*
+   * Expanded selected navigation:
+   *
+   * light -> Forest
+   * dark  -> Gold
+   */
+  --sidebar-selected-accent:
+          light-dark(
+                  var(--primary),
+                  var(--secondary)
+          );
+
+  /*
+   * Collapsed active icon:
+   *
+   * light -> Tertiary / Umber
+   * dark  -> Gold
+   *
+   * This deliberately differs from expanded selected rows.
+   */
+  --sidebar-collapsed-active-accent:
+          light-dark(
+                  var(--primary),
+                  var(--secondary)
+          );
+
+  --sidebar-selected-soft:
+          color-mix(
+                  in oklab,
+                  var(--sidebar-selected-accent) 11%,
+                  var(--surface)
+          );
+
+  --sidebar-selected-soft-hover:
+          color-mix(
+                  in oklab,
+                  var(--sidebar-selected-accent) 16%,
+                  var(--surface)
+          );
+
+  --sidebar-selected-border:
+          color-mix(
+                  in oklab,
+                  var(--sidebar-selected-accent) 38%,
+                  var(--border-subtle)
+          );
+
+  --sidebar-selected-border-strong:
+          color-mix(
+                  in oklab,
+                  var(--sidebar-selected-accent) 58%,
+                  var(--border)
+          );
+
+  --sidebar-hover-bg:
+          color-mix(
+                  in oklab,
+                  var(--surface-hover) 82%,
+                  transparent
+          );
+
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+
+  display: flex;
+  flex-direction: column;
+
+  direction: inherit;
+  text-align: start;
+
+  width: min(
+          var(--sidebar-expanded-width),
+          calc(100vw - 1rem)
+  );
+
+  height: 100dvh;
+  min-width: 0;
+
+  overflow: visible;
+
+  color: var(--foreground);
+
+  background:
+          color-mix(
+                  in oklab,
+                  var(--surface-elevated) 80%,
+                  transparent
+          );
+
+  backdrop-filter:
+          blur(24px)
+          saturate(150%);
+
+  border-inline-end:
+          1.5px solid var(--border-strong);
+
+  box-shadow: var(--shadow-dialog);
+
+  transform:
+          translateX(
+                  var(--sidebar-hidden-translate)
+          );
+
+  transition:
+          width
+          var(--duration-slow)
+          var(--ease-standard),
+          transform
+          var(--duration-slow)
+          var(--ease-standard),
+          box-shadow
+          var(--duration-normal)
+          var(--ease-standard);
+
+}
+
+/* --------------------------------------------------------------------------
+   RTL / LTR
+   -------------------------------------------------------------------------- */
+
+:host:dir(rtl) {
+  --sidebar-hidden-translate: 105%;
+  --sidebar-toggle-translate: -50%;
+}
+
+:host:dir(ltr) {
+  --sidebar-hidden-translate: -105%;
+  --sidebar-toggle-translate: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   CURSORS
+   -------------------------------------------------------------------------- */
+
+#sidebar_header a,
+#sidebar_header button,
+.sidebar-item {
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   DRAWER
+   -------------------------------------------------------------------------- */
+
+:host(.is-open) {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+@media (max-width: 79.999rem) {
+  :host {
+    background: var(--surface-elevated);
+    backdrop-filter: none;
+  }
+
+  :host:not(.is-open),
+  :host:not(.is-open) * {
+    visibility: hidden;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LOGO
+   -------------------------------------------------------------------------- */
+
+.small-logo {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   COLLAPSE TOGGLE
+   -------------------------------------------------------------------------- */
+
+.sidebar-collapse-toggle {
+  inset-inline-end: -0.3rem;
+  color: var(--foreground-muted);
+  background: var(--surface-raised);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transform: translate(var(--sidebar-toggle-translate), -50%);
+  transition:
+    color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.sidebar-collapse-toggle:hover {
+  color: var(--foreground);
+  background: var(--surface-hover);
+  border-color: var(--foreground-muted);
+  box-shadow: var(--shadow-md);
+}
+
+.sidebar-collapse-toggle:active {
+  background: var(--surface-active);
+  box-shadow: var(--shadow-xs);
+}
+
+:host:dir(rtl):not(.is-collapsed) .sidebar-collapse-icon,
+:host:dir(ltr).is-collapsed .sidebar-collapse-icon {
+  transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   NAVIGATION STATES
+   -------------------------------------------------------------------------- */
+
+.sidebar-label,
+.sidebar-chevron {
+  max-width: 100%;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    max-width var(--duration-slow) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.sidebar-item:hover {
+  color: var(--foreground);
+  background: var(--sidebar-hover-bg);
+}
+
+.sidebar-top-level:hover {
+  transform: translateY(-1px);
+}
+
+.sidebar-top-level:hover .sidebar-item-icon {
+  color: var(--sidebar-selected-accent);
+  background: color-mix(
+    in oklab,
+    var(--sidebar-selected-accent) 7%,
+    var(--surface-hover)
+  );
+}
+
+.sidebar-item.is-open {
+  color: var(--foreground);
+  background: transparent;
+  border-color: transparent;
+}
+
+.sidebar-item:is(.has-active-child, .is-active) {
+  color: var(--sidebar-selected-accent);
+  font-weight: 600;
+}
+
+.sidebar-item.has-active-child {
+  background: color-mix(
+    in oklab,
+    var(--sidebar-selected-accent) 6%,
+    transparent
+  );
+}
+
+.sidebar-item.has-active-child :is(
+  .sidebar-item-icon,
+  .sidebar-chevron
+) {
+  color: var(--sidebar-selected-accent);
+}
+
+.sidebar-item.has-active-child .sidebar-group-rail {
+  opacity: 0.6;
+  background: var(--sidebar-selected-accent);
+}
+
+.sidebar-item.is-active {
+  background: var(--sidebar-selected-soft);
+  border-color: var(--sidebar-selected-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.sidebar-item.is-active:hover {
+  background: var(--sidebar-selected-soft-hover);
+  border-color: var(--sidebar-selected-border-strong);
+}
+
+.sidebar-item.is-active .sidebar-item-icon {
+  color: var(--sidebar-selected-accent);
+  background: color-mix(
+    in oklab,
+    var(--sidebar-selected-accent) 13%,
+    var(--surface)
+  );
+  border-color: var(--sidebar-selected-border);
+  transform: scale(1.03);
+}
+
+:is(
+  .sidebar-item.is-active,
+  .sidebar-child.is-active
+) .sidebar-active-rail {
+  opacity: 1;
+  background: var(--sidebar-selected-accent);
+}
+
+.sidebar-children::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.375rem;
+  inset-inline-start: 1.15rem;
+  width: 1px;
+  border-radius: 999px;
+  background: var(--sidebar-selected-border);
+}
+
+.sidebar-child:not(.is-active) {
+  color: var(--foreground-muted);
+}
+
+.sidebar-child:not(.is-active):hover {
+  color: var(--foreground);
+  background: var(--surface-hover);
+}
+
+.sidebar-child.is-active {
+  color: var(--sidebar-selected-accent);
+  background: color-mix(
+    in oklab,
+    var(--sidebar-selected-accent) 10%,
+    var(--surface)
+  );
+  border-color: var(--sidebar-selected-border);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.sidebar-child.is-active:hover {
+  background: color-mix(
+    in oklab,
+    var(--sidebar-selected-accent) 14%,
+    var(--surface)
+  );
+}
+
+.sidebar-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-normal) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    visibility 0s linear var(--duration-normal);
+}
+
+.sidebar-accordion.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@keyframes sidebar-sun-rotation {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none !important;
+  }
+
+  .sidebar-sun::before {
+    animation: none;
+  }
+}
+
+.sidebar-scrollbar {
+  overscroll-behavior: contain;
+}
+
+/* --------------------------------------------------------------------------
+   WIDE DESKTOP / COLLAPSED RAIL
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 80rem) {
+  :host {
+    width: var(--sidebar-expanded-width);
+    box-shadow: none;
+    transform: none;
+  }
+
+  :host(.is-collapsed) {
+    width: var(--sidebar-collapsed-width);
+  }
+
+  :host(.is-collapsed):has(
+    #sidebar_content:hover,
+    #sidebar_menu:focus-within
+  ) {
+    width: var(--sidebar-expanded-width);
+    box-shadow: var(--shadow-dropdown);
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) .default-logo {
+    display: none;
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) .small-logo {
+    display: grid;
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) #sidebar_header {
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) :is(.sidebar-label, .sidebar-chevron) {
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) .sidebar-accordion {
+    display: none;
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) .sidebar-top-level {
+    justify-content: center;
+    gap: 0;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+    color: var(--foreground-muted);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) .sidebar-top-level .sidebar-item-icon {
+    width: 2.125rem;
+    height: 2.125rem;
+    color: var(--foreground-muted);
+    background: var(--surface-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    transform: none;
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) .sidebar-top-level:is(:hover, .is-active, .has-active-child)
+  .sidebar-item-icon {
+    color: var(--sidebar-collapsed-active-accent);
+    background: color-mix(
+      in oklab,
+      var(--sidebar-collapsed-active-accent) 12%,
+      var(--surface)
+    );
+    border-color: var(--sidebar-collapsed-active-accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) :is(
+    .sidebar-item.has-active-child .sidebar-group-rail,
+    .sidebar-item.is-active .sidebar-active-rail
+  ) {
+    opacity: 1;
+    background: var(--sidebar-collapsed-active-accent);
+  }
+
+  :host(.is-collapsed):not(
+    :has(#sidebar_content:hover, #sidebar_menu:focus-within)
+  ) .sidebar-scrollbar {
+    padding-inline: 0.5rem;
+    overflow-x: hidden;
+  }
+}

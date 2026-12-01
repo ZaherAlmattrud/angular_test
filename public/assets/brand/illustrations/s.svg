@@ -1,0 +1,142 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 280 520"
+  width="280"
+  height="520"
+  fill="none"
+  role="presentation"
+>
+  <style>
+    .forest-fill { fill: #054239; }
+    .forest-stroke { stroke: #054239; }
+    .forest-soft-fill { fill: #428177; }
+    .forest-soft-stroke { stroke: #428177; }
+    .wheat-fill { fill: #b9a779; }
+    .wheat-stroke { stroke: #b9a779; }
+    .neutral-fill { fill: #737374; }
+    .neutral-stroke { stroke: #737374; }
+
+    @media (prefers-color-scheme: dark) {
+      .forest-fill { fill: #428177; }
+      .forest-stroke { stroke: #428177; }
+      .forest-soft-fill { fill: #054239; }
+      .forest-soft-stroke { stroke: #054239; }
+      .wheat-fill { fill: #c5b78c; }
+      .wheat-stroke { stroke: #c5b78c; }
+    }
+  </style>
+
+  <!-- Sparse atmosphere; the navigation remains the visual priority. -->
+  <g class="wheat-fill" opacity="0.13">
+    <path d="M24 245c4-9 11-13 19-10 5-11 21-8 23 4 7-1 11 1 14 6H24Z" />
+    <path d="M205 275c3-8 10-11 17-9 5-9 18-7 20 4 5-1 9 1 12 5h-49Z" />
+  </g>
+
+  <!-- One continuous cable system joins the infrastructure. -->
+  <g
+    class="wheat-stroke"
+    fill="none"
+    stroke-linecap="round"
+    opacity="0.62"
+  >
+    <path d="M0 330c50 1 85 9 122 35" stroke-width="1.1" />
+    <path d="M158 365c40-25 78-34 122-35" stroke-width="1.1" />
+    <path d="M0 341c48 1 84 9 120 33" stroke-width="0.7" />
+    <path d="M160 374c38-23 77-31 120-32" stroke-width="0.7" />
+  </g>
+
+  <!-- Distant terrain establishes a shared horizon. -->
+  <path
+    class="wheat-fill"
+    d="M0 374c31-25 57-30 85-11 29-35 61-28 82-5 36-25 73-21 113 9v153H0V374Z"
+    opacity="0.17"
+  />
+  <path
+    class="forest-soft-fill"
+    d="M0 401c29-22 59-28 91-6 31 21 51 21 81 2 35-23 70-16 108 8v115H0V401Z"
+    opacity="0.27"
+  />
+
+  <!-- 1. Wind generation. -->
+  <g class="forest-stroke" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m44 429 3.5-98h5l4.5 98" stroke-width="1.8" />
+    <circle class="forest-fill" cx="50" cy="330" r="4.2" stroke="none" />
+    <path class="forest-fill" d="m49 326 1-44c7 17 6 31-1 44Z" stroke="none" />
+    <path class="forest-fill" d="m46 332-37 22c10-15 22-23 37-22Z" stroke="none" />
+    <path class="forest-fill" d="m54 332 34 25c-18-4-29-13-34-25Z" stroke="none" />
+  </g>
+
+  <!-- 2. Solar generation, separated from the tower. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path
+      class="forest-stroke"
+      d="m67 382 40-8 12 26-41 8-11-26Z"
+      stroke-width="1.7"
+    />
+    <g class="forest-soft-stroke" stroke-width="0.75">
+      <path d="m78 380 11 25m1-28 11 25m1-27 11 24M72 392l41-8m-37 16 41-8" />
+    </g>
+    <path class="forest-stroke" d="m91 405-2 17m17-20 6 17m-31 3h39" stroke-width="1.5" />
+  </g>
+
+  <!-- 3. Transmission, centered and scaled to the same horizon. -->
+  <g
+    class="forest-stroke"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="m141 292-18 135m18-135 19 135M127 401h29M130 378h23M133 354h17M135 330h13M120 427h43" />
+    <path d="m123 427 18-26 19 26m-30-49 11 23 12-23m-20-24 8 24 9-24m-15-24 6 24 7-24" />
+    <path d="M108 354h66m-60-24h54m-47-21h40" />
+    <path d="m108 354-6 7m72-7 6 7m-66-31-5 6m59-6 5 6m-52-27-4 6m44-6 4 6" />
+  </g>
+
+  <!-- 4. A compact, aligned generation and gas cluster. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path
+      class="neutral-fill"
+      d="M178 389c0-8 6-14 14-14s14 6 14 14v36h-28v-36Z"
+      opacity="0.65"
+    />
+    <path class="neutral-stroke" d="M178 390h28" stroke-width="1.5" />
+    <path class="neutral-fill" d="M209 356h7v69h-7z" opacity="0.7" />
+    <path class="wheat-fill" d="M208 354h9v5h-9z" opacity="0.88" />
+    <path
+      class="neutral-stroke"
+      d="M164 409h20m-15 0v16m37-17h15v17"
+      stroke-width="3"
+    />
+    <circle class="wheat-stroke" cx="169" cy="409" r="6" stroke-width="1.5" />
+    <path class="wheat-stroke" d="M163 401h12m-6 0v-7" stroke-width="1.5" />
+  </g>
+
+  <!-- 5. Public administration, clearly separated at the end. -->
+  <g class="forest-stroke" stroke-linejoin="round">
+    <path d="m224 381 25-15 25 15h-50Z" stroke-width="1.8" />
+    <path d="M227 386h44m-42 35h40m-45 6h50" stroke-width="2" />
+    <path d="M232 386v35m11-35v35m12-35v35m11-35v35" stroke-width="4" />
+  </g>
+
+  <!-- A single foreground ribbon unifies every zone. -->
+  <path
+    class="forest-fill"
+    d="M0 432c39-22 76-20 111 2 39 25 77 25 112 5 21-13 40-15 57-11v92H0v-88Z"
+    opacity="0.72"
+  />
+  <path
+    class="wheat-stroke"
+    d="M0 452c53-24 96-17 138 7 45 26 91 24 142-3"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    opacity="0.84"
+  />
+  <path
+    class="wheat-stroke"
+    d="M0 467c54-18 99-10 140 13 44 24 89 21 140-7"
+    stroke-width="1.2"
+    stroke-linecap="round"
+    opacity="0.46"
+  />
+</svg>
+

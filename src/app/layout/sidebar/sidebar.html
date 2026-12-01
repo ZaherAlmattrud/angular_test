@@ -1,0 +1,64 @@
+<header id="sidebar_header" class="relative flex h-[var(--app-header-height,3.75rem)] shrink-0 items-center justify-between border-b border-border-subtle px-2.5 xl:px-3">
+  <a routerLink="/" aria-label="وزارة الطاقة - الرئيسية" class="flex min-w-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" (click)="closeDrawer.emit()">
+    <span class="default-logo min-w-0">
+      <img alt="وزارة الطاقة" class="block h-10 w-auto max-w-full object-contain" src="/assets/brand/logos/h-logo.webp" />
+    </span>
+    <span class="small-logo flex size-9 shrink-0 items-center justify-center" aria-hidden="true">
+      <img alt="" class="block size-8 object-contain" src="/assets/brand/logos/logo-favicon.webp" />
+    </span>
+  </a>
+
+  <button id="sidebar-close" type="button" class="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-foreground-muted transition-colors hover:border-border-subtle hover:bg-surface-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring xl:hidden" aria-label="إغلاق القائمة" (click)="closeDrawer.emit()">
+    <ng-icon aria-hidden="true" name="tablerX" size="1rem" strokeWidth="2" />
+  </button>
+
+  <button id="sidebar_toggle" type="button" class="sidebar-collapse-toggle absolute top-1/2 z-20 hidden size-7 cursor-pointer items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring xl:inline-flex" aria-controls="sidebar_menu" [attr.aria-expanded]="!collapsed()" [attr.aria-label]="collapsed() ? 'توسيع القائمة' : 'طي القائمة'" (click)="collapseSidebar()">
+    <ng-icon name="tablerChevronLeft" size="0.875rem" strokeWidth="2.25" class="sidebar-collapse-icon transition-transform duration-normal" aria-hidden="true" />
+  </button>
+</header>
+
+<div id="sidebar_content" class="relative isolate flex min-h-0 flex-1 overflow-hidden py-2">
+  <div id="sidebar_scrollable" class="sidebar-scrollbar relative z-10 flex min-h-0 min-w-0 flex-1 overflow-y-auto px-2">
+    <nav id="sidebar_menu" class="flex min-w-0 flex-1 flex-col gap-1" aria-label="التنقل الرئيسي">
+      @for (item of sidebarItems; track item.route; let itemIndex = $index) {
+        @if (item.type === 'link') {
+          <a class="sidebar-item sidebar-top-level group relative flex min-h-10 w-full items-center gap-2.5 rounded-lg border border-transparent px-2 text-[0.8125rem] font-medium text-foreground outline-none transition-[color,background-color,border-color,box-shadow,transform] duration-normal focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
+             [class.is-active]="isActive(item.route)" [routerLink]="item.route" [attr.aria-current]="isActive(item.route) ? 'page' : null" [attr.aria-label]="item.label" (click)="closeDrawer.emit()">
+            <span class="sidebar-active-rail absolute inset-y-2 start-0 w-0.5 rounded-full opacity-0 transition-opacity duration-normal" aria-hidden="true"></span>
+            <span class="sidebar-item-icon flex size-7 shrink-0 items-center justify-center rounded-lg border border-transparent text-foreground-muted transition-[color,background-color,border-color,box-shadow,transform] duration-normal" aria-hidden="true">
+              <ng-icon [name]="isActive(item.route) ? item.activeIcon : item.icon" [strokeWidth]="collapsed() ? 2.4 : 2" size="1.0625rem" />
+            </span>
+            <span class="sidebar-label min-w-0 flex-1 truncate text-start">{{ item.label }}</span>
+          </a>
+        } @else {
+          <div class="min-w-0">
+            <button type="button" class="sidebar-item sidebar-top-level group relative flex min-h-10 w-full cursor-pointer items-center gap-2.5 rounded-lg border border-transparent px-2 text-start text-[0.8125rem] font-medium text-foreground outline-none transition-[color,background-color,border-color,box-shadow,transform] duration-normal focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
+                    [class.has-active-child]="isActive(item.route, false)" [attr.aria-label]="item.label" [attr.aria-expanded]="isSectionOpen(item)" [attr.aria-controls]="'sidebar_section_' + itemIndex" (click)="toggleSection(item)">
+              <span class="sidebar-group-rail absolute inset-y-2 start-0 w-0.5 rounded-full opacity-0 transition-opacity duration-normal" aria-hidden="true"></span>
+              <span class="sidebar-item-icon flex size-7 shrink-0 items-center justify-center rounded-lg border border-transparent text-foreground-muted transition-[color,background-color,border-color,box-shadow,transform] duration-normal" aria-hidden="true">
+                <ng-icon [name]="isActive(item.route, false) ? item.activeIcon : item.icon" size="1.0625rem" />
+              </span>
+              <span class="sidebar-label min-w-0 flex-1 truncate text-start">{{ item.label }}</span>
+              <span class="sidebar-chevron flex size-5 shrink-0 items-center justify-center text-foreground-subtle" aria-hidden="true">
+                <ng-icon [class.rotate-180]="isSectionOpen(item)" class="transition-transform duration-normal" name="tablerChevronDown" size="0.8125rem" />
+              </span>
+            </button>
+            <div class="sidebar-accordion" [class.is-open]="isSectionOpen(item)" [id]="'sidebar_section_' + itemIndex">
+              <div class="min-h-0 overflow-hidden">
+                <div class="sidebar-children relative flex flex-col gap-0.5 py-1 ps-9">
+                  @for (child of item.children; track child.route) {
+                    <a class="sidebar-item sidebar-child group relative flex min-h-8.5 items-center rounded-lg border border-transparent px-2 text-xs font-normal text-foreground-muted outline-none transition-[color,background-color,border-color,box-shadow] duration-normal focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
+                       [class.is-active]="isActive(child.route)" [routerLink]="child.route" [attr.aria-current]="isActive(child.route) ? 'page' : null" (click)="closeDrawer.emit()">
+                      <span class="sidebar-active-rail absolute inset-y-1.5 start-0 w-0.5 rounded-full opacity-0 transition-opacity duration-normal" aria-hidden="true"></span>
+                      <span class="min-w-0 flex-1 truncate">{{ child.label }}</span>
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </nav>
+  </div>
+</div>

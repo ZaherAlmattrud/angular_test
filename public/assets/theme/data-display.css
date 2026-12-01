@@ -1,0 +1,359 @@
+/* Emphasis, selection, navigation, table, and brand-detail semantics. */
+
+@theme inline {
+    /* ------------------------------------------------------------------------
+       EMPHASIS / SELECTION / ACTIVE NAVIGATION
+       ------------------------------------------------------------------------
+       emphasis = non-critical attention, notes, counters, helper callouts.
+       selected = user-selected data/items, intentionally subtle.
+       active   = current route/tab/step, stronger than selected.
+       Section/table headers stay mostly neutral; Forest is used as an accent.
+       ------------------------------------------------------------------------ */
+    --color-emphasis: var(--emphasis);
+    --color-emphasis-hover: var(--emphasis-hover);
+    --color-emphasis-foreground: var(--emphasis-foreground);
+    --color-emphasis-border: var(--emphasis-border);
+    --color-emphasis-indicator: var(--emphasis-indicator);
+
+    /* Compatibility aliases for older components. Prefer emphasis-* in new code. */
+    --color-highlight: var(--emphasis);
+    --color-highlight-hover: var(--emphasis-hover);
+    --color-highlight-foreground: var(--emphasis-foreground);
+    --color-highlight-border: var(--emphasis-border);
+
+    --color-section-header-background: var(--section-header-background);
+    --color-section-header-border: var(--section-header-border);
+    --color-section-header-icon-background: var(--section-header-icon-background);
+
+    --color-table-header-background: var(--table-header-background);
+    --color-table-header-hover: var(--table-header-hover);
+    --color-table-header-foreground: var(--table-header-foreground);
+    --color-table-header-border: var(--table-header-border);
+
+    --color-selected: var(--selected);
+    --color-selected-hover: var(--selected-hover);
+    --color-selected-foreground: var(--selected-foreground);
+    --color-selected-border: var(--selected-border);
+
+    --color-active: var(--active);
+    --color-active-hover: var(--active-hover);
+    --color-active-foreground: var(--active-foreground);
+    --color-active-border: var(--active-border);
+    --color-active-indicator: var(--active-indicator);
+
+    /* ------------------------------------------------------------------------
+       BRAND DETAIL
+       ------------------------------------------------------------------------ */
+    --color-brand-marker: var(--brand-marker);
+    --color-brand-marker-hover: var(--brand-marker-hover);
+    --color-brand-marker-active: var(--brand-marker-active);
+    --color-brand-marker-surface: var(--brand-marker-surface);
+    --color-brand-marker-surface-hover: var(--brand-marker-surface-hover);
+    --color-brand-marker-foreground: var(--brand-marker-foreground);
+    --color-brand-marker-border: var(--brand-marker-border);
+}
+
+@layer base {
+  :root {
+    --section-header-background: var(--surface-subtle);
+    --section-header-border: var(--border);
+    --section-header-icon-background: color-mix(
+      in oklab,
+      var(--color-forest-500) 10%,
+      var(--surface-elevated)
+    );
+    --table-header-background: var(--color-neutral-100);
+    --table-header-hover: var(--color-neutral-200);
+    --table-header-foreground: var(--color-neutral-900);
+    --table-header-border: var(--border);
+    --emphasis: var(--color-wheat-300);
+    --emphasis-hover: var(--color-wheat-400);
+    --emphasis-foreground: var(--color-neutral-950);
+    --emphasis-border: var(--color-wheat-500);
+    --emphasis-indicator: var(--color-wheat-600);
+    --selected: color-mix(
+      in oklab,
+      var(--color-forest-400) 95%,
+      var(--surface)
+    );
+    --selected-hover: color-mix(
+      in oklab,
+      var(--color-forest-500) 85%,
+      var(--surface)
+    );
+    --selected-foreground: var(--color-white);
+    --selected-border: var(--color-forest-500);
+    --active: color-mix(
+      in oklab,
+      var(--color-forest-500) 25%,
+      var(--color-white)
+    );
+    --active-hover: color-mix(
+      in oklab,
+      var(--color-forest-500) 50%,
+      var(--color-white)
+    );
+    --active-foreground: var(--color-forest-700);
+    --active-border: color-mix(
+      in oklab,
+      var(--color-forest-500) 25%,
+      var(--color-neutral-200)
+    );
+    --active-indicator: var(--color-forest-500);
+    --brand-marker: var(--color-umber-700);
+    --brand-marker-hover: var(--color-umber-800);
+    --brand-marker-active: var(--color-umber-900);
+    --brand-marker-surface: var(--color-umber-300);
+    --brand-marker-surface-hover: var(--color-umber-400);
+    --brand-marker-foreground: var(--color-neutral-950);
+    --brand-marker-border: var(--color-umber-500);
+  }
+
+  :root[data-theme='dark'] {
+    --section-header-background: var(--surface-subtle);
+    --section-header-border: var(--border);
+    --section-header-icon-background: color-mix(
+      in oklab,
+      var(--color-forest-400) 16%,
+      var(--surface-elevated)
+    );
+    --table-header-background: var(--color-neutral-800);
+    --table-header-hover: var(--color-neutral-700);
+    --table-header-foreground: var(--color-neutral-100);
+    --table-header-border: var(--border);
+    --emphasis: color-mix(
+      in oklab,
+      var(--color-wheat-500) 75%,
+      var(--surface-elevated)
+    );
+    --emphasis-hover: color-mix(
+      in oklab,
+      var(--color-wheat-500) 75%,
+      var(--surface-elevated)
+    );
+    --emphasis-foreground: var(--color-neutral-50);
+    --emphasis-border: color-mix(
+      in oklab,
+      var(--color-wheat-500) 40%,
+      var(--border-subtle)
+    );
+    --emphasis-indicator: var(--color-wheat-300);
+    --selected: color-mix(
+      in oklab,
+      var(--color-wheat-500) 75%,
+      var(--surface-elevated)
+    );
+    --selected-hover: color-mix(
+      in oklab,
+      var(--color-wheat-700) 85%,
+      var(--surface)
+    );
+    --selected-foreground: var(--color-neutral-50);
+    --selected-border: var(--color-wheat-500);
+    --active: color-mix(
+      in oklab,
+      var(--color-forest-400) 50%,
+      var(--surface-elevated)
+    );
+    --active-hover: color-mix(
+      in oklab,
+      var(--color-forest-400) 80%,
+      var(--surface-elevated)
+    );
+    --active-foreground: var(--color-forest-100);
+    --active-border: color-mix(
+      in oklab,
+      var(--color-forest-400) 45%,
+      var(--border-subtle)
+    );
+    --active-indicator: var(--color-forest-300);
+    --brand-marker: var(--color-umber-500);
+    --brand-marker-hover: var(--color-umber-700);
+    --brand-marker-active: var(--color-umber-900);
+    --brand-marker-surface: color-mix(
+      in oklab,
+      var(--color-umber-800) 75%,
+      var(--surface-elevated)
+    );
+    --brand-marker-surface-hover: color-mix(
+      in oklab,
+      var(--color-umber-500) 75%,
+      var(--surface-elevated)
+    );
+    --brand-marker-foreground: var(--foreground);
+    --brand-marker-border: color-mix(
+      in oklab,
+      var(--color-umber-600) 75%,
+      var(--border-subtle)
+    );
+  }
+}
+
+.request-status-badge {
+    background-color: var(--request-status-background, var(--color-neutral-300));
+    border-color: var(--request-status-border, var(--color-neutral-600));
+    color: var(--foreground);
+}
+
+.request-status-badge[data-status-palette='ivory'] {
+    --request-status-background: var(--color-ivory-300);
+    --request-status-border: var(--color-ivory-600);
+}
+
+.request-status-badge[data-status-palette='blue'] {
+    --request-status-background: var(--color-blue-300);
+    --request-status-border: var(--color-blue-600);
+}
+
+.request-status-badge[data-status-palette='mint'] {
+    --request-status-background: var(--color-mint-300);
+    --request-status-border: var(--color-mint-600);
+}
+
+.request-status-badge[data-status-palette='seaspray'] {
+    --request-status-background: var(--color-seaspray-300);
+    --request-status-border: var(--color-seaspray-600);
+}
+
+.request-status-badge[data-status-palette='tangerine'] {
+    --request-status-background: var(--color-tangerine-300);
+    --request-status-border: var(--color-tangerine-600);
+}
+
+.request-status-badge[data-status-palette='sky-blue'] {
+    --request-status-background: var(--color-sky-blue-300);
+    --request-status-border: var(--color-sky-blue-600);
+}
+
+.request-status-badge[data-status-palette='periwinkle'] {
+    --request-status-background: var(--color-periwinkle-300);
+    --request-status-border: var(--color-periwinkle-600);
+}
+
+.request-status-badge[data-status-palette='lilac'] {
+    --request-status-background: var(--color-lilac-300);
+    --request-status-border: var(--color-lilac-600);
+}
+
+.request-status-badge[data-status-palette='amber'] {
+    --request-status-background: var(--color-amber-300);
+    --request-status-border: var(--color-amber-600);
+}
+
+.request-status-badge[data-status-palette='coral'] {
+    --request-status-background: var(--color-coral-300);
+    --request-status-border: var(--color-coral-600);
+}
+
+.request-status-badge[data-status-palette='emerald'] {
+    --request-status-background: var(--color-emerald-300);
+    --request-status-border: var(--color-emerald-600);
+}
+
+.request-status-badge[data-status-palette='sunshine'] {
+    --request-status-background: var(--color-sunshine-300);
+    --request-status-border: var(--color-sunshine-600);
+}
+
+.request-status-badge[data-status-palette='turquoise'] {
+    --request-status-background: var(--color-turquoise-300);
+    --request-status-border: var(--color-turquoise-600);
+}
+
+.request-status-badge[data-status-palette='rose'] {
+    --request-status-background: var(--color-rose-300);
+    --request-status-border: var(--color-rose-600);
+}
+
+.request-status-badge[data-status-palette='peach'] {
+    --request-status-background: var(--color-peach-300);
+    --request-status-border: var(--color-peach-600);
+}
+
+.request-status-badge[data-status-palette='neutral'] {
+    --request-status-background: var(--color-neutral-300);
+    --request-status-border: var(--color-neutral-600);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='ivory'] {
+    --request-status-background: var(--color-ivory-900);
+    --request-status-border: var(--color-ivory-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='blue'] {
+    --request-status-background: var(--color-blue-900);
+    --request-status-border: var(--color-blue-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='mint'] {
+    --request-status-background: var(--color-mint-900);
+    --request-status-border: var(--color-mint-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='seaspray'] {
+    --request-status-background: var(--color-seaspray-900);
+    --request-status-border: var(--color-seaspray-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='tangerine'] {
+    --request-status-background: var(--color-tangerine-900);
+    --request-status-border: var(--color-tangerine-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='sky-blue'] {
+    --request-status-background: var(--color-sky-blue-900);
+    --request-status-border: var(--color-sky-blue-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='periwinkle'] {
+    --request-status-background: var(--color-periwinkle-900);
+    --request-status-border: var(--color-periwinkle-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='lilac'] {
+    --request-status-background: var(--color-lilac-900);
+    --request-status-border: var(--color-lilac-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='amber'] {
+    --request-status-background: var(--color-amber-900);
+    --request-status-border: var(--color-amber-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='coral'] {
+    --request-status-background: var(--color-coral-900);
+    --request-status-border: var(--color-coral-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='emerald'] {
+    --request-status-background: var(--color-emerald-900);
+    --request-status-border: var(--color-emerald-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='sunshine'] {
+    --request-status-background: var(--color-sunshine-900);
+    --request-status-border: var(--color-sunshine-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='turquoise'] {
+    --request-status-background: var(--color-turquoise-900);
+    --request-status-border: var(--color-turquoise-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='rose'] {
+    --request-status-background: var(--color-rose-900);
+    --request-status-border: var(--color-rose-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='peach'] {
+    --request-status-background: var(--color-peach-900);
+    --request-status-border: var(--color-peach-500);
+}
+
+:root[data-theme='dark'] .request-status-badge[data-status-palette='neutral'] {
+    --request-status-background: var(--color-neutral-900);
+    --request-status-border: var(--color-neutral-500);
+}
+
+@layer base {
+}

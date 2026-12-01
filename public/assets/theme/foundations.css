@@ -1,0 +1,60 @@
+/* Typography and shape foundations. */
+
+@font-face {
+  font-family: "ITF Qomra Arabic";
+  src:
+          url("/assets/fonts/qomra/itfQomraArabic-Regular.woff2") format("woff2"),
+          url("/assets/fonts/qomra/itfQomraArabic-Regular.ttf") format("truetype");
+
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+
+  ascent-override: 107%;
+  descent-override: 32%;
+  line-gap-override: 0.00%;
+}
+
+@font-face {
+  font-family: "ITF Qomra Arabic";
+  src:
+          url("/assets/fonts/qomra/itfQomraArabic-Medium.woff2") format("woff2"),
+          url("/assets/fonts/qomra/itfQomraArabic-Medium.ttf") format("truetype");
+
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+
+  ascent-override: 107%;
+  descent-override: 32%;
+  line-gap-override: 0.0%;
+}
+
+@font-face {
+  font-family: "ITF Qomra Arabic";
+  src:
+          url("/assets/fonts/qomra/itfQomraArabic-Bold.woff2") format("woff2"),
+          url("/assets/fonts/qomra/itfQomraArabic-Bold.ttf") format("truetype");
+
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+
+  ascent-override: 107%;
+  descent-override: 32%;
+  line-gap-override: 0.0%;
+}
+
+@theme inline {
+  --font-qomra: "ITF Qomra Arabic", system-ui, sans-serif;
+
+  /* ------------------------------------------------------------------------
+     RADIUS
+     ------------------------------------------------------------------------ */
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: 1rem;
+}

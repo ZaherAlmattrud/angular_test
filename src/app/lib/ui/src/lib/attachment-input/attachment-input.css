@@ -1,0 +1,1007 @@
+:host {
+    container-type: inline-size;
+    container-name: moe-attachment-input;
+    display: grid;
+
+    min-width: 0;
+
+    gap: 0.3125rem;
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    direction: inherit;
+
+    font-family: inherit;
+
+    text-align: start;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   Label
+   ========================================================= */
+
+.moe-attachment-input__label {
+    display: inline-flex;
+
+    width: fit-content;
+    min-width: 0;
+
+    align-items: baseline;
+
+    gap: 0.1875rem;
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    font-weight: 700;
+
+    line-height: 1rem;
+}
+
+.moe-attachment-input__label--sm {
+    font-size: 0.6875rem;
+}
+
+.moe-attachment-input__label--md {
+    font-size: 0.75rem;
+}
+
+.moe-attachment-input__label--lg {
+    font-size: 0.8125rem;
+}
+
+.moe-attachment-input__required {
+    color: var(
+            --danger-text,
+            #9f1239
+    );
+}
+
+/* =========================================================
+   Control
+   ========================================================= */
+
+.moe-attachment-input__control {
+    --moe-attachment-icon-size: 0.9375rem;
+
+    display: grid;
+
+    width: 100%;
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 0.25rem;
+
+    border: 1px solid var(
+            --input,
+            var(--border, #e5e5e5)
+    );
+
+    border-radius: var(
+            --radius-lg,
+            0.5rem
+    );
+
+    background: var(
+            --input-background,
+            var(--surface, #fff)
+    );
+
+    color: var(
+            --input-foreground,
+            var(--foreground, #171717)
+    );
+
+    transition: border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    box-shadow var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+/* =========================================================
+   Hover
+   ========================================================= */
+
+.moe-attachment-input__control:hover:not(
+    .is-disabled
+  ):not(
+    .is-readonly
+  ):not(
+    .is-invalid
+  ) {
+    border-color: var(
+            --input-border-hover,
+            var(--border-strong, #d4d4d4)
+    );
+
+    background: var(
+            --input-hover,
+            var(--surface-hover, #fafafa)
+    );
+}
+
+/* =========================================================
+   Focus
+
+   Subtle like the newer MOE controls.
+   ========================================================= */
+
+.moe-attachment-input__control:focus-within:not(
+    .is-disabled
+  ):not(
+    .is-invalid
+  ) {
+    border-color: var(
+            --input-focus,
+            var(--primary, #0d4a3f)
+    );
+
+    box-shadow: 0 0 0 2px color-mix(
+            in oklab,
+            var(
+                    --ring,
+                    var(--primary, #0d4a3f)
+            ) 16%,
+            transparent
+    );
+}
+
+/* =========================================================
+   Selected file
+
+   NOT success green.
+   A file being selected is normal state.
+   ========================================================= */
+
+.moe-attachment-input__control.has-file {
+    border-style: solid;
+
+    background: var(
+            --surface-subtle,
+            var(--input-background, #fff)
+    );
+}
+
+/* =========================================================
+   Dragging
+   ========================================================= */
+
+.moe-attachment-input__control.is-dragging:not(
+    .is-invalid
+  ) {
+    border-color: var(
+            --brand-marker-border,
+            var(--input-focus, #0d4a3f)
+    );
+
+    background: var(
+            --brand-marker-surface,
+            var(--surface-hover, #fafafa)
+    );
+
+    box-shadow: inset 0 0 0 1px color-mix(
+            in oklab,
+            var(
+                    --brand-text,
+                    var(--primary, #0d4a3f)
+            ) 12%,
+            transparent
+    );
+}
+
+/* =========================================================
+   Invalid
+   ========================================================= */
+
+.moe-attachment-input__control.is-invalid {
+    border-color: var(
+            --danger-border,
+            #fecdd3
+    );
+
+    background: var(
+            --input-background,
+            var(--surface, #fff)
+    );
+}
+
+.moe-attachment-input__control.is-invalid:focus-within {
+    border-color: var(
+            --danger-fill,
+            #be123c
+    );
+
+    box-shadow: 0 0 0 2px color-mix(
+            in oklab,
+            var(
+                    --danger-fill,
+                    #be123c
+            ) 14%,
+            transparent
+    );
+}
+
+/* =========================================================
+   Disabled / readonly
+   ========================================================= */
+
+.moe-attachment-input__control.is-readonly:not(
+    .is-disabled
+  ) {
+    background: var(
+            --surface-muted,
+            #f5f5f5
+    );
+}
+
+.moe-attachment-input__control.is-disabled {
+    border-color: var(
+            --disabled-border,
+            #e5e5e5
+    );
+
+    background: var(
+            --disabled,
+            #f5f5f5
+    );
+
+    color: var(
+            --disabled-foreground,
+            #a3a3a3
+    );
+
+    box-shadow: none;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Compact
+   ========================================================= */
+
+.moe-attachment-input__control--compact {
+    grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+    padding: 0.1875rem;
+}
+
+/* =========================================================
+   Dropzone
+   ========================================================= */
+
+.moe-attachment-input__control--dropzone {
+    grid-template-columns:
+    minmax(0, 1fr);
+
+    padding: 0.375rem;
+
+    border-style: dashed;
+}
+
+/*
+ * Once a file exists, collapse the large
+ * dropzone into a compact file card.
+ */
+.moe-attachment-input__control--dropzone.has-file {
+    grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+    border-style: solid;
+
+    padding: 0.1875rem;
+}
+
+/* =========================================================
+   Picker
+   ========================================================= */
+
+.moe-attachment-input__picker {
+    appearance: none;
+
+    display: grid;
+
+    width: 100%;
+    min-width: 0;
+
+    align-items: center;
+
+    margin: 0;
+
+    border: 0;
+
+    border-radius: var(
+            --radius-md,
+            0.375rem
+    );
+
+    outline: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+
+    text-align: start;
+
+    cursor: pointer;
+}
+
+.moe-attachment-input__picker:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Compact picker
+   ========================================================= */
+
+.moe-attachment-input__control--compact
+.moe-attachment-input__picker {
+    grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+    gap: 0.5rem;
+
+    min-height: 2rem;
+
+    padding: 0.25rem 0.375rem;
+}
+
+.moe-attachment-input__control--compact:not(.has-file)
+.moe-attachment-input__picker {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+/* =========================================================
+   Empty dropzone picker
+   ========================================================= */
+
+.moe-attachment-input__control--dropzone
+.moe-attachment-input__picker {
+    grid-template-columns:
+    minmax(0, 1fr);
+
+    justify-items: center;
+
+    gap: 0.4375rem;
+
+    min-height: 6.5rem;
+
+    padding: 0.875rem 1rem;
+
+    text-align: center;
+}
+
+/* =========================================================
+   Dropzone with file
+   ========================================================= */
+
+.moe-attachment-input__control--dropzone.has-file
+.moe-attachment-input__picker {
+    grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+    justify-items: stretch;
+
+    gap: 0.5rem;
+
+    min-height: 2.25rem;
+
+    padding: 0.25rem 0.375rem;
+
+    text-align: start;
+}
+
+/* =========================================================
+   Size
+   ========================================================= */
+
+.moe-attachment-input__control--sm {
+    --moe-attachment-icon-size: 0.875rem;
+}
+
+.moe-attachment-input__control--md {
+    --moe-attachment-icon-size: 0.9375rem;
+}
+
+.moe-attachment-input__control--lg {
+    --moe-attachment-icon-size: 1rem;
+}
+
+.moe-attachment-input__control--sm
+.moe-attachment-input__picker {
+    font-size: 0.6875rem;
+}
+
+.moe-attachment-input__control--md
+.moe-attachment-input__picker {
+    font-size: 0.75rem;
+}
+
+.moe-attachment-input__control--lg
+.moe-attachment-input__picker {
+    font-size: 0.8125rem;
+}
+
+/* =========================================================
+   Icon / preview
+   ========================================================= */
+
+.moe-attachment-input__icon,
+.moe-attachment-input__preview {
+    display: inline-grid;
+
+    width: 1.875rem;
+    height: 1.875rem;
+
+    flex: 0 0 auto;
+
+    place-items: center;
+
+    overflow: hidden;
+
+    border: 1px solid var(
+            --border-subtle,
+            var(--border, #e5e5e5)
+    );
+
+    border-radius: var(
+            --radius-md,
+            0.375rem
+    );
+
+    background: var(
+            --surface-muted,
+            #f5f5f5
+    );
+
+    color: var(
+            --brand-text,
+            var(--primary, #0d4a3f)
+    );
+
+    transition: transform var(--duration-fast, 120ms) var(--ease-standard, ease),
+    background-color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-attachment-input__icon ng-icon {
+    --ng-icon__size: var(
+            --moe-attachment-icon-size
+    ) !important;
+}
+
+.moe-attachment-input__preview img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* =========================================================
+   Large empty dropzone icon
+   ========================================================= */
+
+.moe-attachment-input__control--dropzone:not(
+    .has-file
+  )
+:is(
+    .moe-attachment-input__icon,
+    .moe-attachment-input__preview
+  ) {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    border-radius: var(
+            --radius-lg,
+            0.5rem
+    );
+
+    background: var(
+            --surface-muted,
+            #f5f5f5
+    );
+}
+
+.moe-attachment-input__control--dropzone:not(
+    .has-file
+  )
+.moe-attachment-input__icon
+ng-icon {
+    --ng-icon__size: 1.25rem !important;
+}
+
+.moe-attachment-input__control.is-dragging
+.moe-attachment-input__icon {
+    transform: translateY(-0.0625rem);
+}
+
+.moe-attachment-input__control.is-invalid
+.moe-attachment-input__icon {
+    border-color: var(
+            --danger-border,
+            #fecdd3
+    );
+
+    background: var(
+            --danger-bg,
+            #fff1f2
+    );
+
+    color: var(
+            --danger-text,
+            #9f1239
+    );
+}
+
+.moe-attachment-input__control.is-disabled
+:is(
+    .moe-attachment-input__icon,
+    .moe-attachment-input__preview
+  ) {
+    opacity: 0.6;
+}
+
+/* =========================================================
+   Spinner
+   ========================================================= */
+
+.moe-attachment-input__spinner {
+    animation: moe-attachment-input-spin 700ms linear infinite;
+}
+
+@keyframes moe-attachment-input-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   Summary
+   ========================================================= */
+
+.moe-attachment-input__summary {
+    display: grid;
+
+    min-width: 0;
+
+    gap: 0.0625rem;
+}
+
+.moe-attachment-input__control--dropzone:not(
+    .has-file
+  )
+.moe-attachment-input__summary {
+    justify-items: center;
+
+    max-width: 24rem;
+}
+
+/* =========================================================
+   Name
+   ========================================================= */
+
+.moe-attachment-input__name,
+.moe-attachment-input__meta {
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+.moe-attachment-input__name {
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    font-weight: 700;
+
+    line-height: 1rem;
+}
+
+.moe-attachment-input__meta {
+    color: var(
+            --foreground-subtle,
+            #737373
+    );
+
+    font-size: 0.625rem;
+
+    line-height: 0.875rem;
+}
+
+.moe-attachment-input__control--dropzone:not(
+    .has-file
+  )
+:is(
+    .moe-attachment-input__name,
+    .moe-attachment-input__meta
+  ) {
+    max-width: 100%;
+
+    text-align: center;
+}
+
+/* =========================================================
+   Browse / replace
+   ========================================================= */
+
+.moe-attachment-input__browse {
+    appearance: none;
+    max-inline-size: 100%;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.25rem;
+
+    flex: 0 0 auto;
+
+    min-height: 1.625rem;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.1875rem 0.5rem;
+
+    border: 1px solid var(
+            --border,
+            #e5e5e5
+    );
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    background: var(
+            --surface-elevated,
+            var(--surface, #fff)
+    );
+
+    color: var(
+            --brand-text,
+            var(--foreground, #171717)
+    );
+
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    line-height: 0.875rem;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    transition: border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-attachment-input__browse:disabled {
+    cursor: not-allowed;
+    color: var(--foreground-disabled, #a3a3a3);
+}
+
+.moe-attachment-input__browse:focus-visible {
+    outline: 2px solid var(--ring, var(--primary, #0d4a3f));
+    outline-offset: 2px;
+}
+
+.moe-attachment-input__browse ng-icon {
+    flex: 0 0 auto;
+    --ng-icon__size: 0.75rem;
+}
+
+.moe-attachment-input__picker:hover:not(:disabled)
+.moe-attachment-input__browse,
+.moe-attachment-input__browse:hover:not(
+    :disabled
+  ) {
+    border-color: var(
+            --border-strong,
+            #d4d4d4
+    );
+
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+}
+
+/* =========================================================
+   Actions
+   ========================================================= */
+
+.moe-attachment-input__actions {
+    display: inline-flex;
+    min-width: 0;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+
+    flex: 0 0 auto;
+
+    align-items: center;
+
+    gap: 0.25rem;
+
+    padding-inline-end: 0.25rem;
+}
+
+/* =========================================================
+   Actions in empty/large dropzone
+   ========================================================= */
+
+.moe-attachment-input__control--dropzone:not(
+    .has-file
+  )
+.moe-attachment-input__actions {
+    justify-content: center;
+
+    padding: 0.375rem 0.25rem 0;
+
+    border-block-start: 1px solid var(
+            --border-subtle,
+            #f5f5f5
+    );
+}
+
+/* =========================================================
+   Action
+   ========================================================= */
+
+.moe-attachment-input__action {
+    appearance: none;
+    max-inline-size: 100%;
+
+    display: inline-flex;
+
+    min-height: 1.75rem;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.25rem;
+
+    margin: 0;
+
+    padding: 0.25rem 0.4375rem;
+
+    border: 1px solid transparent;
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    outline: 0;
+
+    background: transparent;
+
+    color: var(
+            --foreground-muted,
+            #525252
+    );
+
+    font: inherit;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    line-height: 0.875rem;
+
+    text-decoration: none;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-attachment-input__action ng-icon {
+    flex: 0 0 auto;
+    --ng-icon__size: 0.75rem !important;
+}
+
+.moe-attachment-input__action:hover:not(
+    :disabled
+  ),
+.moe-attachment-input__action:focus-visible:not(
+    :disabled
+  ) {
+    border-color: var(
+            --border,
+            #e5e5e5
+    );
+
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+
+    color: var(
+            --foreground,
+            #171717
+    );
+}
+
+.moe-attachment-input__action--view {
+    color: var(
+            --brand-text,
+            var(--foreground, #171717)
+    );
+}
+
+.moe-attachment-input__action--remove {
+    color: var(
+            --danger-text,
+            #9f1239
+    );
+}
+
+.moe-attachment-input__action--remove:hover:not(
+    :disabled
+  ),
+.moe-attachment-input__action--remove:focus-visible:not(
+    :disabled
+  ) {
+    border-color: var(
+            --danger-border,
+            #fecdd3
+    );
+
+    background: var(
+            --danger-bg,
+            #fff1f2
+    );
+
+    color: var(
+            --danger-text,
+            #9f1239
+    );
+}
+
+.moe-attachment-input__action:disabled {
+    color: var(
+            --foreground-disabled,
+            #a3a3a3
+    );
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Native input
+   ========================================================= */
+
+.moe-attachment-input__native {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    clip: rect(
+            0,
+            0,
+            0,
+            0
+    );
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   Message
+   ========================================================= */
+
+.moe-attachment-input__message {
+    display: flex;
+
+    min-height: 0.875rem;
+
+    align-items: flex-start;
+
+    gap: 0.3125rem;
+
+    margin: 0;
+
+    padding-inline: 0.125rem;
+
+    color: var(
+            --foreground-subtle,
+            #737373
+    );
+
+    font-size: 0.65rem;
+
+    line-height: 1rem;
+
+    text-align: start;
+}
+
+.moe-attachment-input__message ng-icon {
+    --ng-icon__size: 0.8125rem !important;
+
+    flex: 0 0 auto;
+
+    margin-block-start: 0.0625rem;
+}
+
+.moe-attachment-input__message--error {
+    color: var(
+            --danger-text,
+            #9f1239
+    );
+
+    font-weight: 500;
+}
+
+/* =========================================================
+   Narrow containers (including desktop sidebars)
+   ========================================================= */
+
+@container moe-attachment-input (max-width: 34rem) {
+    .moe-attachment-input__control--compact,
+    .moe-attachment-input__control--dropzone.has-file {
+        grid-template-columns:
+      minmax(0, 1fr);
+    }
+
+    :is(.moe-attachment-input__control--compact,
+    .moe-attachment-input__control--dropzone.has-file)
+    .moe-attachment-input__actions {
+        justify-content: flex-end;
+
+        padding: 0.25rem;
+
+        border-block-start: 1px solid var(
+                --border-subtle,
+                #f5f5f5
+        );
+    }
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+
+@media (
+prefers-reduced-motion: reduce
+) {
+    .moe-attachment-input__control,
+    .moe-attachment-input__icon,
+    .moe-attachment-input__browse,
+    .moe-attachment-input__action {
+        transition: none;
+    }
+
+    .moe-attachment-input__spinner {
+        animation-duration: 0.01ms;
+    }
+}

@@ -1,0 +1,359 @@
+:host {
+  display: inline-flex;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+:host(.moe-button-host--full) {
+  display: block;
+  width: 100%;
+}
+
+.moe-button {
+  --tone-fill: var(--primary);
+  --tone-fill-hover: var(--primary-hover);
+  --tone-fill-active: var(--primary-active);
+  --tone-on-fill: var(--primary-foreground);
+  --tone-bg: color-mix(in oklab, var(--tone-fill) 12%, var(--surface-elevated));
+    --tone-bg-hover: color-mix(
+            in oklab,
+            var(--tone-fill) 18%,
+            var(--surface-elevated)
+    );
+    --tone-bg-active: color-mix(
+            in oklab,
+            var(--tone-fill) 24%,
+            var(--surface-elevated)
+    );
+  --tone-subtle: color-mix(in oklab, var(--tone-fill) 7%, transparent);
+  --tone-subtle-hover: color-mix(in oklab, var(--tone-fill) 12%, transparent);
+  --tone-subtle-active: color-mix(in oklab, var(--tone-fill) 18%, transparent);
+    --tone-border: color-mix(
+            in oklab,
+            var(--tone-fill) 42%,
+            var(--border-subtle)
+    );
+  --tone-text: var(--primary-surface-text, var(--primary));
+  --button-bg: transparent;
+  --button-bg-hover: var(--tone-subtle-hover);
+  --button-bg-active: var(--tone-subtle-active);
+  --button-border: transparent;
+  --button-border-hover: transparent;
+  --button-border-active: transparent;
+  --button-text: var(--tone-text);
+  --button-text-hover: var(--button-text);
+  --button-text-active: var(--button-text);
+  --button-focus: var(--ring);
+  --button-spinner-size: 0.8125rem;
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  appearance: none;
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-md);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-family: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transform: translateY(0) scale(1);
+  transition:
+    background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    box-shadow var(--duration-fast, 120ms) var(--ease-standard, ease),
+    transform var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-button--sm {
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.6875rem;
+}
+
+.moe-button--md {
+  --button-spinner-size: 0.875rem;
+
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.moe-button--lg {
+  --button-spinner-size: 1rem;
+
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.moe-button--full {
+  width: 100%;
+}
+
+.moe-button__prefix,
+.moe-button__suffix {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.moe-button__prefix:empty,
+.moe-button__suffix:empty {
+  display: none;
+}
+
+.moe-button__content {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.moe-button--icon-only {
+  flex-shrink: 0;
+  gap: 0;
+  padding: 0;
+    line-height: 1;
+}
+
+.moe-button--icon-only .moe-button__content,
+.moe-button--icon-only .moe-button__suffix {
+  display: none;
+}
+
+.moe-button--sm.moe-button--icon-only {
+    inline-size: 2rem;
+    block-size: 2rem;
+    min-inline-size: 2rem;
+}
+
+.moe-button--md.moe-button--icon-only {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    min-inline-size: 2.5rem;
+}
+
+.moe-button--lg.moe-button--icon-only {
+    inline-size: 3rem;
+    block-size: 3rem;
+    min-inline-size: 3rem;
+}
+
+.moe-button--tone-secondary {
+  --tone-text: var(--secondary-surface-text, var(--secondary-active));
+  --tone-fill: var(--secondary);
+  --tone-fill-hover: var(--secondary-hover);
+  --tone-fill-active: var(--secondary-active);
+  --tone-on-fill: var(--secondary-foreground);
+}
+
+.moe-button--tone-tertiary {
+  --tone-text: var(--tertiary-surface-text, var(--tertiary));
+  --tone-fill: var(--tertiary);
+  --tone-fill-hover: var(--tertiary-hover);
+  --tone-fill-active: var(--tertiary-active);
+  --tone-on-fill: var(--tertiary-foreground);
+}
+
+.moe-button--tone-danger {
+  --tone-bg: var(--danger-bg);
+  --tone-border: var(--danger-border);
+  --tone-text: var(--danger-text);
+  --tone-fill: var(--danger-fill);
+  --tone-fill-hover: var(--danger-fill-hover);
+  --tone-fill-active: var(--danger-fill-active);
+  --tone-on-fill: var(--danger-on-fill);
+}
+
+.moe-button--tone-success {
+  --tone-bg: var(--success-bg);
+  --tone-border: var(--success-border);
+  --tone-text: var(--success-text);
+  --tone-fill: var(--success-fill);
+  --tone-fill-hover: var(--success-fill-hover);
+  --tone-fill-active: var(--success-fill-active);
+  --tone-on-fill: var(--success-on-fill);
+}
+
+.moe-button--tone-warning {
+  --tone-bg: var(--warning-bg);
+  --tone-border: var(--warning-border);
+  --tone-text: var(--warning-text);
+  --tone-fill: var(--warning-fill);
+  --tone-fill-hover: var(--warning-fill-hover);
+  --tone-fill-active: var(--warning-fill-active);
+  --tone-on-fill: var(--warning-on-fill);
+}
+
+.moe-button--tone-info {
+  --tone-bg: var(--info-bg);
+  --tone-border: var(--info-border);
+  --tone-text: var(--info-text);
+  --tone-fill: var(--info-fill);
+  --tone-fill-hover: var(--info-fill-hover);
+  --tone-fill-active: var(--info-fill-active);
+  --tone-on-fill: var(--info-on-fill);
+}
+
+.moe-button--tone {
+  --tone-bg-hover: color-mix(in oklab, var(--tone-fill) 16%, var(--tone-bg));
+  --tone-bg-active: color-mix(in oklab, var(--tone-fill) 26%, var(--tone-bg));
+}
+
+.moe-button--primary {
+  --button-bg: var(--tone-fill);
+  --button-bg-hover: var(--tone-fill-hover);
+  --button-bg-active: var(--tone-fill-active);
+  --button-border: var(--tone-fill);
+  --button-border-hover: var(--tone-fill-hover);
+  --button-border-active: var(--tone-fill-active);
+  --button-text: var(--tone-on-fill);
+
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+.moe-button--secondary {
+  --button-bg: var(--tone-bg);
+  --button-bg-hover: var(--tone-bg-hover);
+  --button-bg-active: var(--tone-bg-active);
+  --button-border: var(--tone-border);
+    --button-border-hover: color-mix(
+            in oklab,
+            var(--tone-text) 50%,
+            var(--tone-border)
+    );
+  --button-border-active: var(--tone-text);
+}
+
+.moe-button--tertiary {
+  --button-bg: var(--tone-subtle);
+  --button-bg-hover: var(--tone-subtle-hover);
+  --button-bg-active: var(--tone-subtle-active);
+}
+
+.moe-button--outline {
+  --button-bg-hover: var(--tone-subtle-hover);
+  --button-bg-active: var(--tone-subtle-active);
+  --button-border: var(--tone-border);
+  --button-border-hover: var(--tone-text);
+  --button-border-active: var(--tone-fill);
+}
+
+.moe-button--ghost {
+  --button-bg-hover: var(--tone-subtle-hover);
+  --button-bg-active: var(--tone-subtle-active);
+}
+
+.moe-button:hover:not(:disabled) {
+  background: var(--button-bg-hover);
+  border-color: var(--button-border-hover);
+  color: var(--button-text-hover);
+  transform: translateY(-1px) scale(1);
+}
+
+.moe-button:active:not(:disabled) {
+  background: var(--button-bg-active);
+  border-color: var(--button-border-active);
+  color: var(--button-text-active);
+  transform: translateY(0) scale(0.98);
+}
+
+.moe-button:focus-visible {
+  outline: 2px solid var(--button-focus);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px var(--surface-elevated),
+    0 0 0 4px var(--button-focus);
+}
+
+.moe-button:disabled {
+  background: var(--disabled);
+  border-color: var(--disabled-border);
+  color: var(--disabled-foreground);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.moe-button--outline:disabled,
+.moe-button--ghost:disabled {
+  background: transparent;
+}
+
+.moe-button--ghost:disabled {
+  border-color: transparent;
+}
+
+.moe-button.is-loading:disabled {
+  background: var(--button-bg);
+  border-color: var(--button-border);
+  color: var(--button-text);
+  cursor: progress;
+  opacity: 0.82;
+}
+
+.moe-button.is-loading
+:is(.moe-button__prefix, .moe-button__content, .moe-button__suffix) {
+  visibility: hidden;
+}
+
+.moe-button__loading-indicator {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+    animation: moe-button-spinner-in var(--duration-fast, 120ms) var(--ease-enter, ease-out) both;
+}
+
+.moe-button__spinner {
+  --ng-icon__size: var(--button-spinner-size) !important;
+
+  display: inline-flex;
+  width: var(--button-spinner-size);
+  height: var(--button-spinner-size);
+  line-height: 0;
+  transform-origin: center;
+  will-change: transform;
+  animation: moe-button-spin 720ms linear infinite;
+}
+
+@keyframes moe-button-spinner-in {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes moe-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-button,
+  .moe-button:hover:not(:disabled),
+  .moe-button:active:not(:disabled) {
+    transform: none;
+    transition: none;
+  }
+
+  .moe-button__loading-indicator,
+  .moe-button__spinner {
+    animation: none;
+  }
+}

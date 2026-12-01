@@ -1,0 +1,28 @@
+<app-sidebar
+  id="sidebar"
+  [drawerOpen]="drawerOpen()"
+  [collapsed]="sidebarCollapsed()"
+  [cdkTrapFocus]="drawerOpen()"
+  (closeDrawer)="closeSidebarDrawer()"
+  (toggleCollapse)="toggleSidebarCollapse()"
+/>
+
+@if (drawerOpen()) {
+  <button
+    type="button"
+    class="sidebar-backdrop"
+    tabindex="-1"
+    aria-hidden="true"
+    (click)="closeSidebarDrawer()"
+  ></button>
+}
+
+<div class="moe-layout" [class.sidebar-collapsed]="sidebarCollapsed()" [attr.inert]="drawerOpen() ? '' : null">
+  <div class="moe-layout-bg" aria-hidden="true"></div>
+
+  <app-header [drawerOpen]="drawerOpen()" (openDrawer)="openSidebarDrawer()" />
+  <main class="moe-layout-main">
+    <router-outlet />
+  </main>
+  <app-footer />
+</div>

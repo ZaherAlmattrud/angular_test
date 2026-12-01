@@ -1,0 +1,49 @@
+<button
+  class="moe-button"
+  [class.moe-button--primary]="variant() === 'primary'"
+  [class.moe-button--secondary]="variant() === 'secondary'"
+  [class.moe-button--tertiary]="variant() === 'tertiary'"
+  [class.moe-button--outline]="variant() === 'outline'"
+  [class.moe-button--ghost]="variant() === 'ghost'"
+  [class.moe-button--tone]="tone() !== 'default'"
+  [class.moe-button--tone-secondary]="tone() === 'secondary'"
+  [class.moe-button--tone-tertiary]="tone() === 'tertiary'"
+  [class.moe-button--tone-danger]="tone() === 'danger'"
+  [class.moe-button--tone-success]="tone() === 'success'"
+  [class.moe-button--tone-warning]="tone() === 'warning'"
+  [class.moe-button--tone-info]="tone() === 'info'"
+  [class.moe-button--sm]="size() === 'sm'"
+  [class.moe-button--md]="size() === 'md'"
+  [class.moe-button--lg]="size() === 'lg'"
+  [class.moe-button--icon-only]="iconOnly()"
+  [class.moe-button--full]="fullWidth()"
+  [class.is-loading]="loading()"
+  [type]="type()"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-pressed]="ariaPressed()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [disabled]="disabled() || loading()"
+>
+  @if (loading()) {
+    <span class="moe-button__loading-indicator" aria-hidden="true">
+      <ng-icon
+        class="moe-button__spinner"
+        name="tablerLoader2"
+        strokeWidth="2.25"
+      />
+    </span>
+  }
+
+  <span class="moe-button__prefix" aria-hidden="true">
+    <ng-content select="[moeButtonIcon]" />
+    <ng-content select="[moeButtonPrefix]" />
+  </span>
+
+  <span class="moe-button__content">
+    <ng-content />
+  </span>
+
+  <span class="moe-button__suffix" aria-hidden="true">
+    <ng-content select="[moeButtonSuffix]" />
+  </span>
+</button>

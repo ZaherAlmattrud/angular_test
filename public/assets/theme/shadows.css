@@ -1,0 +1,381 @@
+/*
+ * Elevation tokens.
+ *
+ * Neutral shadows express standard hierarchy.
+ *
+ * Brand shadows intentionally carry Forest, Wheat/Gold, or Umber color.
+ * Their color is mixed with dark neutral values so they remain cast shadows
+ * rather than turning into ambient glows.
+ *
+ * Brand shadow geometry is identical across all three palettes:
+ *
+ *   SM → subtle branded elevation
+ *   MD → noticeable branded elevation
+ *   LG → strong branded elevation
+ *
+ * Light mode uses deeper brand shades.
+ * Dark mode uses lighter brand shades so the hue remains visible.
+ */
+
+@theme inline {
+  /* =========================================================
+   * Neutral elevation
+   * ========================================================= */
+
+  --shadow-xs:
+          0 1px 2px 0
+          light-dark(
+                  rgb(14 15 19 / 0.08),
+                  rgb(0 0 0 / 0.28)
+          );
+
+  --shadow-sm:
+          0 1px 3px 0
+          light-dark(
+                  rgb(14 15 19 / 0.10),
+                  rgb(0 0 0 / 0.34)
+          ),
+          0 1px 2px -1px
+          light-dark(
+                  rgb(14 15 19 / 0.08),
+                  rgb(0 0 0 / 0.24)
+          );
+
+  --shadow-md:
+          0 6px 12px -3px
+          light-dark(
+                  rgb(14 15 19 / 0.12),
+                  rgb(0 0 0 / 0.38)
+          ),
+          0 2px 4px -2px
+          light-dark(
+                  rgb(14 15 19 / 0.08),
+                  rgb(0 0 0 / 0.26)
+          );
+
+  --shadow-lg:
+          0 14px 24px -6px
+          light-dark(
+                  rgb(14 15 19 / 0.14),
+                  rgb(0 0 0 / 0.42)
+          ),
+          0 5px 8px -5px
+          light-dark(
+                  rgb(14 15 19 / 0.10),
+                  rgb(0 0 0 / 0.30)
+          );
+
+  --shadow-xl:
+          0 24px 38px -10px
+          light-dark(
+                  rgb(14 15 19 / 0.17),
+                  rgb(0 0 0 / 0.46)
+          ),
+          0 10px 16px -10px
+          light-dark(
+                  rgb(14 15 19 / 0.10),
+                  rgb(0 0 0 / 0.32)
+          );
+
+  --shadow-2xl:
+          0 30px 64px -16px
+          light-dark(
+                  rgb(14 15 19 / 0.24),
+                  rgb(0 0 0 / 0.58)
+          );
+
+  --shadow-inner:
+          inset 0 2px 5px 0
+          light-dark(
+                  rgb(14 15 19 / 0.10),
+                  rgb(0 0 0 / 0.34)
+          );
+
+
+  /* =========================================================
+   * Forest / Primary
+   *
+   * Light → Forest 500
+   * Dark  → Forest 400
+   * ========================================================= */
+
+  --shadow-primary-sm:
+          0 2px 3px -1px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-500) 34%,
+                          rgb(14 15 19 / 0.18)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-400) 30%,
+                          rgb(0 0 0 / 0.42)
+                  )
+          ),
+          0 4px 8px -3px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-500) 28%,
+                          rgb(14 15 19 / 0.10)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-400) 24%,
+                          rgb(0 0 0 / 0.30)
+                  )
+          );
+
+  --shadow-primary-md:
+          0 3px 6px -2px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-500) 38%,
+                          rgb(14 15 19 / 0.18)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-400) 34%,
+                          rgb(0 0 0 / 0.44)
+                  )
+          ),
+          0 8px 16px -6px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-500) 32%,
+                          rgb(14 15 19 / 0.10)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-400) 28%,
+                          rgb(0 0 0 / 0.32)
+                  )
+          );
+
+  --shadow-primary-lg:
+          0 5px 10px -4px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-500) 42%,
+                          rgb(14 15 19 / 0.20)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-400) 38%,
+                          rgb(0 0 0 / 0.46)
+                  )
+          ),
+          0 14px 28px -10px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-500) 36%,
+                          rgb(14 15 19 / 0.11)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-forest-400) 32%,
+                          rgb(0 0 0 / 0.34)
+                  )
+          );
+
+
+  /* =========================================================
+   * Wheat / Gold
+   *
+   * Light → Wheat 700
+   * Dark  → Wheat 500
+   *
+   * The deeper Wheat shade in light mode prevents the shadow
+   * from looking like yellow emitted light.
+   * ========================================================= */
+
+  --shadow-gold-sm:
+          0 2px 3px -1px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-700) 34%,
+                          rgb(14 15 19 / 0.17)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-500) 30%,
+                          rgb(0 0 0 / 0.40)
+                  )
+          ),
+          0 4px 8px -3px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-700) 28%,
+                          rgb(14 15 19 / 0.09)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-500) 24%,
+                          rgb(0 0 0 / 0.28)
+                  )
+          );
+
+  --shadow-gold-md:
+          0 3px 6px -2px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-700) 38%,
+                          rgb(14 15 19 / 0.18)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-500) 34%,
+                          rgb(0 0 0 / 0.42)
+                  )
+          ),
+          0 8px 16px -6px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-700) 32%,
+                          rgb(14 15 19 / 0.10)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-500) 28%,
+                          rgb(0 0 0 / 0.30)
+                  )
+          );
+
+  --shadow-gold-lg:
+          0 5px 10px -4px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-700) 42%,
+                          rgb(14 15 19 / 0.19)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-500) 38%,
+                          rgb(0 0 0 / 0.44)
+                  )
+          ),
+          0 14px 28px -10px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-700) 36%,
+                          rgb(14 15 19 / 0.10)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-wheat-500) 32%,
+                          rgb(0 0 0 / 0.32)
+                  )
+          );
+
+
+  /* =========================================================
+   * Umber / Tertiary
+   *
+   * Light → Umber 600
+   * Dark  → Umber 400
+   * ========================================================= */
+
+  --shadow-tertiary-sm:
+          0 2px 3px -1px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-600) 34%,
+                          rgb(14 15 19 / 0.17)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-400) 30%,
+                          rgb(0 0 0 / 0.40)
+                  )
+          ),
+          0 4px 8px -3px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-600) 28%,
+                          rgb(14 15 19 / 0.09)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-400) 24%,
+                          rgb(0 0 0 / 0.28)
+                  )
+          );
+
+  --shadow-tertiary-md:
+          0 3px 6px -2px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-600) 38%,
+                          rgb(14 15 19 / 0.18)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-400) 34%,
+                          rgb(0 0 0 / 0.42)
+                  )
+          ),
+          0 8px 16px -6px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-600) 32%,
+                          rgb(14 15 19 / 0.10)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-400) 28%,
+                          rgb(0 0 0 / 0.30)
+                  )
+          );
+
+  --shadow-tertiary-lg:
+          0 5px 10px -4px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-600) 42%,
+                          rgb(14 15 19 / 0.19)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-400) 38%,
+                          rgb(0 0 0 / 0.44)
+                  )
+          ),
+          0 14px 28px -10px
+          light-dark(
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-600) 36%,
+                          rgb(14 15 19 / 0.10)
+                  ),
+                  color-mix(
+                          in oklab,
+                          var(--color-umber-400) 32%,
+                          rgb(0 0 0 / 0.32)
+                  )
+          );
+
+
+  /* =========================================================
+   * Semantic elevation aliases
+   * ========================================================= */
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-dropdown: var(--shadow-lg);
+  --shadow-dialog: var(--shadow-2xl);
+}

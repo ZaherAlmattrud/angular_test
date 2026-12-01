@@ -1,0 +1,1420 @@
+:host {
+    display: block;
+    min-width: 0;
+    font-family: inherit;
+}
+
+.moe-date-picker {
+    display: grid;
+    min-width: 0;
+    gap: 0.3125rem;
+
+    color: var(--foreground, #171717);
+
+    direction: inherit;
+    text-align: start;
+}
+
+/* =========================================================
+   Label
+   ========================================================= */
+
+.moe-date-picker__label {
+    display: inline-flex;
+
+    width: fit-content;
+    min-width: 0;
+
+    align-items: baseline;
+
+    gap: 0.1875rem;
+
+    color: var(--foreground, #171717);
+
+    font-weight: 700;
+    line-height: 1rem;
+
+    text-align: start;
+}
+
+.moe-date-picker__label--sm {
+    font-size: 0.6875rem;
+}
+
+.moe-date-picker__label--md {
+    font-size: 0.75rem;
+}
+
+.moe-date-picker__label--lg {
+    font-size: 0.8125rem;
+}
+
+.moe-date-picker__required {
+    color: var(--danger-text, #9f1239);
+}
+
+/* =========================================================
+   Control
+   ========================================================= */
+
+.moe-date-picker__control {
+    --moe-date-picker-icon-size: 0.875rem;
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 0.375rem;
+
+    border: 1px solid var(
+            --input,
+            var(--border, #e5e5e5)
+    );
+
+    border-radius: var(
+            --radius-md,
+            0.375rem
+    );
+
+    background: var(
+            --input-background,
+            var(--surface, #fff)
+    );
+
+    color: var(
+            --input-foreground,
+            var(--foreground, #171717)
+    );
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    box-shadow var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-date-picker__control:hover:not(
+    .is-disabled
+  ):not(.is-invalid):not(.is-readonly) {
+    border-color: var(
+            --input-border-hover,
+            var(--border-strong, #d4d4d4)
+    );
+
+    background: var(
+            --input-hover,
+            var(--surface-hover, #fafafa)
+    );
+}
+
+.moe-date-picker__control:is(
+    :focus-within,
+    .is-open
+  ):not(.is-disabled) {
+    border-color: var(
+            --input-focus,
+            var(--primary, #0d4a3f)
+    );
+
+    background: var(
+            --input-background,
+            var(--surface, #fff)
+    );
+
+    box-shadow: 0 0 0 2px color-mix(
+            in oklab,
+            var(
+                    --ring,
+                    var(--primary, #0d4a3f)
+            ) 18%,
+            transparent
+    );
+}
+
+.moe-date-picker__control.is-invalid {
+    border-color: var(
+            --danger-border,
+            var(--danger-fill, #be123c)
+    );
+
+    box-shadow: 0 0 0 1px color-mix(
+            in oklab,
+            var(--danger-fill, #be123c) 16%,
+            transparent
+    );
+}
+
+.moe-date-picker__control.is-invalid:is(
+    :focus-within,
+    .is-open
+  ):not(.is-disabled) {
+    border-color: var(--danger-fill, #be123c);
+
+    box-shadow: 0 0 0 2px color-mix(
+            in oklab,
+            var(--danger-fill, #be123c) 18%,
+            transparent
+    );
+}
+
+.moe-date-picker__control.is-disabled {
+    border-color: var(
+            --disabled-border,
+            #e5e5e5
+    );
+
+    background: var(
+            --disabled,
+            #f5f5f5
+    );
+
+    color: var(
+            --disabled-foreground,
+            #a3a3a3
+    );
+
+    box-shadow: none;
+
+    cursor: not-allowed;
+}
+
+.moe-date-picker__control.is-readonly:not(
+    .is-disabled
+  ) {
+    background: var(
+            --surface-muted,
+            #f5f5f5
+    );
+
+    cursor: default;
+}
+
+/* =========================================================
+   Sizes
+   ========================================================= */
+
+.moe-date-picker__control--sm {
+    min-height: 1.75rem;
+
+    padding: 0.1875rem 0.5rem;
+
+    font-size: 0.6875rem;
+}
+
+.moe-date-picker__control--md {
+    --moe-date-picker-icon-size: 0.9375rem;
+
+    min-height: 2rem;
+
+    padding: 0.25rem 0.625rem;
+
+    font-size: 0.75rem;
+}
+
+.moe-date-picker__control--lg {
+    --moe-date-picker-icon-size: 1rem;
+
+    min-height: 2.25rem;
+
+    padding: 0.3125rem 0.75rem;
+
+    font-size: 0.8125rem;
+}
+
+/* =========================================================
+   Input
+   ========================================================= */
+
+.moe-date-picker__native {
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+    font-weight: 600;
+
+    line-height: 1.25;
+
+    text-align: start;
+
+    cursor: inherit;
+}
+
+.moe-date-picker__native::placeholder {
+    color: var(
+            --input-placeholder,
+            var(
+                    --foreground-placeholder,
+                    #737373
+            )
+    );
+
+    font-weight: 400;
+}
+
+.moe-date-picker__native:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Input actions
+   ========================================================= */
+
+.moe-date-picker__action,
+.moe-date-picker__nav-button {
+    appearance: none;
+
+    display: inline-flex;
+
+    flex: 0 0 auto;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    outline: 0;
+
+    background: transparent;
+
+    color: var(
+            --foreground-muted,
+            #525252
+    );
+
+    font: inherit;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-date-picker__action {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+.moe-date-picker__action ng-icon,
+.moe-date-picker__nav-button ng-icon {
+    --ng-icon__size: var(
+            --moe-date-picker-icon-size,
+            0.9375rem
+    ) !important;
+}
+
+.moe-date-picker__action:hover:not(:disabled),
+.moe-date-picker__nav-button:hover:not(:disabled) {
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+
+    color: var(
+            --brand-text,
+            var(--foreground, #171717)
+    );
+}
+
+.moe-date-picker__action:focus-visible,
+.moe-date-picker__nav-button:focus-visible {
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+
+    color: var(
+            --brand-text,
+            var(--foreground, #171717)
+    );
+
+    box-shadow: 0 0 0 2px color-mix(
+            in oklab,
+            var(
+                    --ring,
+                    var(--primary, #0d4a3f)
+            ) 18%,
+            transparent
+    );
+}
+
+.moe-date-picker__action:disabled,
+.moe-date-picker__nav-button:disabled {
+    color: var(
+            --foreground-disabled,
+            #a3a3a3
+    );
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Message
+   ========================================================= */
+
+.moe-date-picker__message {
+    min-height: 0.875rem;
+
+    margin: 0;
+
+    color: var(
+            --foreground-subtle,
+            #737373
+    );
+
+    font-size: 0.65rem;
+
+    line-height: 1.35;
+
+    text-align: start;
+}
+
+.moe-date-picker__message--error {
+    color: var(--danger-text, #9f1239);
+}
+
+/* =========================================================
+   Calendar panel
+   ========================================================= */
+
+.moe-date-picker__calendar {
+    box-sizing: border-box;
+
+    width: min(
+            17.5rem,
+            calc(100vw - 1rem)
+    );
+
+    padding: 0.5rem;
+
+    /*
+     * Must stay visible because the internal
+     * month/year menus expand outside the header.
+     */
+    overflow: visible;
+
+    border: 1px solid var(
+            --border,
+            #e5e5e5
+    );
+
+    border-radius: var(
+            --radius-lg,
+            0.5rem
+    );
+
+    background: var(
+            --popover,
+            var(
+                    --surface-elevated,
+                    #fff
+            )
+    );
+
+    color: var(
+            --popover-foreground,
+            var(--foreground, #171717)
+    );
+
+    box-shadow: var(
+            --shadow-dropdown,
+            var(--shadow-lg)
+    );
+
+    animation: var(
+            --animate-rise-in,
+            none
+    );
+
+    transform-origin: top center;
+}
+
+.moe-date-picker__calendar--year {
+    width: min(
+            16rem,
+            calc(100vw - 1rem)
+    );
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   Calendar header
+   ========================================================= */
+
+.moe-date-picker__calendar-header {
+    display: grid;
+
+    grid-template-columns:
+    1.75rem
+    minmax(0, 1fr)
+    1.75rem;
+
+    align-items: center;
+
+    gap: 0.375rem;
+
+    padding: 0 0 0.5rem;
+}
+
+.moe-date-picker__nav-button {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+/* =========================================================
+   Month / year selectors
+   ========================================================= */
+
+.moe-date-picker__period-selectors {
+    display: grid;
+
+    grid-template-columns:
+    minmax(0, 1fr)
+    5.75rem;
+
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 0.25rem;
+}
+
+/* =========================================================
+   Period wrapper
+   ========================================================= */
+
+.moe-date-picker__period {
+    position: relative;
+
+    min-width: 0;
+}
+
+.moe-date-picker__period--year {
+    min-width: 0;
+}
+
+/* =========================================================
+   Period trigger
+   ========================================================= */
+
+.moe-date-picker__period-trigger {
+    appearance: none;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 1.75rem;
+
+    align-items: center;
+
+    gap: 0.25rem;
+
+    margin: 0;
+
+    padding: 0.1875rem 0.4375rem;
+
+    border: 1px solid var(
+            --input,
+            var(--border, #e5e5e5)
+    );
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    outline: 0;
+
+    background: var(
+            --input-background,
+            var(--surface, #fff)
+    );
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    font: inherit;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    line-height: 1rem;
+
+    text-align: start;
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-date-picker__period-trigger:hover {
+    border-color: var(
+            --input-border-hover,
+            var(--border-strong, #d4d4d4)
+    );
+
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+}
+
+.moe-date-picker__period-trigger:focus-visible, .moe-date-picker__period-trigger[aria-expanded='true'] {
+    border-color: var(
+            --input-focus,
+            var(--primary, #0d4a3f)
+    );
+}
+
+/* =========================================================
+   Period value
+   ========================================================= */
+
+.moe-date-picker__period-value {
+    flex: 1 1 0;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    text-align: start;
+}
+
+.moe-date-picker__period-value--year {
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Period chevron
+   ========================================================= */
+
+.moe-date-picker__period-chevron {
+    flex: 0 0 auto;
+
+    color: var(
+            --foreground-muted,
+            #525252
+    );
+
+    transition: transform var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-date-picker__period-chevron {
+    --ng-icon__size: 0.75rem !important;
+}
+
+.moe-date-picker__period-trigger[aria-expanded='true'] .moe-date-picker__period-chevron {
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   Period popup
+   ========================================================= */
+
+
+.moe-date-picker__period-menu {
+    position: absolute;
+
+    inset-block-start: calc(100% + 0.25rem);
+
+    inset-inline-start: 0;
+
+    z-index: 10;
+
+    box-sizing: border-box;
+
+    /*
+     * Match the trigger exactly.
+     */
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    max-height: min(
+            12rem,
+            40dvh
+    );
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding: 0.25rem;
+
+    border: 1px solid var(
+            --border,
+            #e5e5e5
+    );
+
+    border-radius: var(
+            --radius-md,
+            0.375rem
+    );
+
+    background: var(
+            --popover,
+            var(--surface-elevated, #fff)
+    );
+
+    color: var(
+            --popover-foreground,
+            var(--foreground, #171717)
+    );
+
+    box-shadow: var(
+            --shadow-dropdown,
+            var(--shadow-lg)
+    );
+
+    scrollbar-width: thin;
+
+    animation: var(
+            --animate-rise-in,
+            none
+    );
+
+    transform-origin: top center;
+}
+
+.moe-date-picker__period-menu--month {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.moe-date-picker__period-menu--year {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* =========================================================
+   Period option
+   ========================================================= */
+
+.moe-date-picker__period-option {
+    appearance: none;
+
+    display: flex;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 1.75rem;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 0.5rem;
+
+    margin: 0;
+
+    padding: 0.3125rem 0.5rem;
+
+    border: 0;
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    outline: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+
+    font-size: 0.6875rem;
+    font-weight: 500;
+
+    line-height: 1rem;
+
+    text-align: start;
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+/* =========================================================
+   Period option hover
+   ========================================================= */
+
+.moe-date-picker__period-option:hover:not(
+    :disabled
+  ),
+.moe-date-picker__period-option:focus-visible:not(
+    :disabled
+  ) {
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+
+    color: var(
+            --foreground,
+            #171717
+    );
+}
+
+/* =========================================================
+   Selected period option
+   ========================================================= */
+
+.moe-date-picker__period-option.is-selected {
+    background: var(
+            --surface-muted,
+            #f5f5f5
+    );
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    font-weight: 600;
+}
+
+.moe-date-picker__period-option.is-selected:hover:not(
+    :disabled
+  ),
+.moe-date-picker__period-option.is-selected:focus-visible:not(
+    :disabled
+  ) {
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+
+    color: var(
+            --foreground,
+            #171717
+    );
+}
+
+/* =========================================================
+   Period option label
+   ========================================================= */
+
+.moe-date-picker__period-option-label {
+    flex: 1 1 0;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    text-align: start;
+}
+
+/* =========================================================
+   Period check
+   ========================================================= */
+
+.moe-date-picker__period-check {
+    flex: 0 0 auto;
+
+    color: var(
+            --brand-text,
+            var(--primary, #0d4a3f)
+    );
+}
+
+.moe-date-picker__period-check {
+    --ng-icon__size: 0.875rem !important;
+}
+
+/* =========================================================
+   Disabled period option
+   ========================================================= */
+
+.moe-date-picker__period-option:disabled {
+    background: transparent;
+
+    color: var(
+            --foreground-disabled,
+            #a3a3a3
+    );
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+}
+
+/* =========================================================
+   Weekdays
+   ========================================================= */
+
+.moe-date-picker__weekdays,
+.moe-date-picker__days {
+    display: grid;
+
+    grid-template-columns:
+    repeat(
+      7,
+      minmax(0, 1fr)
+    );
+
+    gap: 0.1875rem;
+}
+
+.moe-date-picker__weekdays {
+    margin-block-end: 0.25rem;
+}
+
+.moe-date-picker__weekday {
+    display: grid;
+
+    place-items: center;
+
+    min-width: 0;
+    height: 1.375rem;
+
+    color: var(
+            --foreground-subtle,
+            #737373
+    );
+
+    font-size: 0.625rem;
+    font-weight: 700;
+
+    user-select: none;
+}
+
+/* =========================================================
+   Calendar day
+   ========================================================= */
+
+.moe-date-picker__day {
+    position: relative;
+
+    appearance: none;
+
+    display: grid;
+
+    width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 1;
+
+    place-items: center;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid transparent;
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    outline: 0;
+
+    background: transparent;
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    font: inherit;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-date-picker__day:hover:not(:disabled):not(
+    .is-selected
+  ),
+.moe-date-picker__day:focus-visible:not(:disabled):not(
+    .is-selected
+  ) {
+    border-color: var(
+            --border,
+            #e5e5e5
+    );
+
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+}
+
+.moe-date-picker__day:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(
+            in oklab,
+            var(
+                    --ring,
+                    var(--primary, #0d4a3f)
+            ) 18%,
+            transparent
+    );
+}
+
+.moe-date-picker__day.is-outside:not(
+    .is-selected
+  ) {
+    color: var(
+            --foreground-subtle,
+            #737373
+    );
+
+    opacity: 0.62;
+}
+
+/* =========================================================
+   Today
+   ========================================================= */
+
+.moe-date-picker__day.is-today:not(
+    .is-selected
+  )::after {
+    position: absolute;
+
+    inset-inline: 0;
+    inset-block-end: 0.1875rem;
+
+    width: 0.2rem;
+    height: 0.2rem;
+
+    margin-inline: auto;
+
+    border-radius: 999px;
+
+    background: var(
+            --brand-text,
+            var(--primary, #0d4a3f)
+    );
+
+    content: '';
+}
+
+/* =========================================================
+   Selected date
+   ========================================================= */
+
+.moe-date-picker__day.is-selected {
+    border-color: var(
+            --selected,
+            var(--primary, #0d4a3f)
+    );
+
+    background: var(
+            --selected,
+            var(--primary, #0d4a3f)
+    );
+
+    color: var(
+            --selected-foreground,
+            #fff
+    );
+
+    font-weight: 700;
+}
+
+.moe-date-picker__day.is-selected:hover:not(
+    :disabled
+  ),
+.moe-date-picker__day.is-selected:focus-visible:not(
+    :disabled
+  ) {
+    border-color: var(
+            --selected-hover,
+            var(--primary-hover, #0a3b33)
+    );
+
+    background: var(
+            --selected-hover,
+            var(--primary-hover, #0a3b33)
+    );
+}
+
+/* =========================================================
+   Disabled date
+   ========================================================= */
+
+.moe-date-picker__day:disabled {
+    color: var(
+            --foreground-disabled,
+            #a3a3a3
+    );
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Year mode
+   ========================================================= */
+
+.moe-date-picker__year-header {
+    padding: 0.25rem 0.25rem 0.5rem;
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+.moe-date-picker__years {
+    display: grid;
+
+    grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+    gap: 0.25rem;
+
+    max-height: 15rem;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding: 0.125rem;
+
+    scrollbar-width: thin;
+}
+
+.moe-date-picker__year {
+    position: relative;
+
+    appearance: none;
+
+    min-height: 1.875rem;
+
+    margin: 0;
+
+    border: 1px solid transparent;
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    outline: 0;
+
+    background: transparent;
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    font: inherit;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-date-picker__year:hover:not(
+    .is-selected
+  ),
+.moe-date-picker__year:focus-visible:not(
+    .is-selected
+  ) {
+    border-color: var(
+            --border,
+            #e5e5e5
+    );
+
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+}
+
+.moe-date-picker__year:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(
+            in oklab,
+            var(
+                    --ring,
+                    var(--primary, #0d4a3f)
+            ) 18%,
+            transparent
+    );
+}
+
+/* =========================================================
+   Current year
+   ========================================================= */
+
+.moe-date-picker__year.is-current:not(
+    .is-selected
+  )::after {
+    position: absolute;
+
+    inset-inline: 0;
+    inset-block-end: 0.2rem;
+
+    width: 0.2rem;
+    height: 0.2rem;
+
+    margin-inline: auto;
+
+    border-radius: 999px;
+
+    background: var(
+            --brand-text,
+            var(--primary, #0d4a3f)
+    );
+
+    content: '';
+}
+
+/* =========================================================
+   Selected year
+   ========================================================= */
+
+.moe-date-picker__year.is-selected {
+    border-color: var(
+            --selected,
+            var(--primary, #0d4a3f)
+    );
+
+    background: var(
+            --selected,
+            var(--primary, #0d4a3f)
+    );
+
+    color: var(
+            --selected-foreground,
+            #fff
+    );
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.moe-date-picker__calendar-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.5rem;
+
+    margin-block-start: 0.5rem;
+
+    padding: 0.5rem 0 0;
+
+    border-block-start: 1px solid var(
+            --border-subtle,
+            #f5f5f5
+    );
+}
+
+.moe-date-picker__footer-action {
+    appearance: none;
+
+    min-height: 1.75rem;
+
+    padding: 0.3125rem 0.625rem;
+
+    border-radius: var(
+            --radius-sm,
+            0.25rem
+    );
+
+    font: inherit;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+/* =========================================================
+   Quiet footer action
+   ========================================================= */
+
+.moe-date-picker__footer-action--quiet {
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    color: var(
+            --foreground-muted,
+            #525252
+    );
+}
+
+.moe-date-picker__footer-action--quiet:hover:not(
+    :disabled
+  ),
+.moe-date-picker__footer-action--quiet:focus-visible:not(
+    :disabled
+  ) {
+    border-color: var(
+            --border,
+            #e5e5e5
+    );
+
+    background: var(
+            --surface-hover,
+            #fafafa
+    );
+
+    color: var(
+            --foreground,
+            #171717
+    );
+
+    outline: 0;
+}
+
+/* =========================================================
+   Primary footer action
+   ========================================================= */
+
+.moe-date-picker__footer-action--primary {
+    border: 1px solid var(
+            --selected,
+            var(--primary, #0d4a3f)
+    );
+
+    background: var(
+            --selected,
+            var(--primary, #0d4a3f)
+    );
+
+    color: var(
+            --selected-foreground,
+            #fff
+    );
+}
+
+.moe-date-picker__footer-action--primary:hover:not(
+    :disabled
+  ),
+.moe-date-picker__footer-action--primary:focus-visible:not(
+    :disabled
+  ) {
+    border-color: var(
+            --selected-hover,
+            var(--primary-hover, #0a3b33)
+    );
+
+    background: var(
+            --selected-hover,
+            var(--primary-hover, #0a3b33)
+    );
+
+    outline: 0;
+}
+
+.moe-date-picker__footer-action:disabled {
+    color: var(
+            --foreground-disabled,
+            #a3a3a3
+    );
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .moe-date-picker__control,
+    .moe-date-picker__action,
+    .moe-date-picker__nav-button,
+    .moe-date-picker__period-trigger,
+    .moe-date-picker__period-chevron,
+    .moe-date-picker__period-option,
+    .moe-date-picker__day,
+    .moe-date-picker__year,
+    .moe-date-picker__footer-action {
+        transition: none;
+    }
+
+    .moe-date-picker__calendar,
+    .moe-date-picker__period-menu {
+        animation: none;
+    }
+}

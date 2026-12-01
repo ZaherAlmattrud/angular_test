@@ -1,0 +1,229 @@
+@if (label) {
+  <label
+    class="moe-attachment-input__label"
+    [class.moe-attachment-input__label--sm]="size === 'sm'"
+    [class.moe-attachment-input__label--md]="size === 'md'"
+    [class.moe-attachment-input__label--lg]="size === 'lg'"
+    [id]="labelId"
+    [for]="inputId"
+  >
+    {{ label }}
+
+    @if (required) {
+      <span
+        class="moe-attachment-input__required"
+        aria-hidden="true"
+      >
+        *
+      </span>
+    }
+  </label>
+}
+
+<div
+  class="moe-attachment-input__control"
+  [class.moe-attachment-input__control--compact]="variant === 'compact'"
+  [class.moe-attachment-input__control--dropzone]="variant === 'dropzone'"
+  [class.moe-attachment-input__control--sm]="size === 'sm'"
+  [class.moe-attachment-input__control--md]="size === 'md'"
+  [class.moe-attachment-input__control--lg]="size === 'lg'"
+  [class.is-invalid]="isInvalid"
+  [class.is-disabled]="isDisabled"
+  [class.is-readonly]="readonly"
+  [class.is-dragging]="isDragging"
+  [class.is-validating]="isValidating"
+  [class.has-file]="hasAttachment"
+  [class.has-preview]="imagePreviewUrl"
+  [attr.aria-busy]="isBusy ? 'true' : null"
+  (dragenter)="handleDragEnter($event)"
+  (dragover)="handleDragOver($event)"
+  (dragleave)="handleDragLeave($event)"
+  (drop)="handleDrop($event)"
+>
+  <button
+    type="button"
+    class="moe-attachment-input__picker"
+    [disabled]="isDisabled || readonly || isBusy"
+    [attr.aria-label]="pickerAriaLabel"
+    [attr.aria-invalid]="isInvalid ? 'true' : null"
+    [attr.aria-required]="required ? 'true' : null"
+    [attr.aria-describedby]="ariaDescribedBy"
+    (click)="openFilePicker()"
+  >
+    @if (imagePreviewUrl) {
+      <span
+        class="moe-attachment-input__preview"
+        aria-hidden="true"
+      >
+        <img
+          [src]="imagePreviewUrl"
+          alt=""
+        />
+      </span>
+    } @else {
+      <span
+        class="moe-attachment-input__icon"
+        aria-hidden="true"
+      >
+        @if (isBusy) {
+          <ng-icon
+            class="moe-attachment-input__spinner"
+            name="tablerLoader2"
+            strokeWidth="1.9"
+          />
+        } @else {
+          <ng-icon
+            [name]="
+              isExistingAttachment
+                ? 'tablerFileCheck'
+                : hasAttachment ? 'tablerFile' : 'tablerCloudUpload'
+            "
+            strokeWidth="1.9"
+          />
+        }
+      </span>
+    }
+
+    <span class="moe-attachment-input__summary">
+      <span class="moe-attachment-input__name">
+        <bdi dir="auto">{{ primaryText }}</bdi>
+      </span>
+
+      <span class="moe-attachment-input__meta">
+        {{ metaText }}
+      </span>
+    </span>
+
+    @if (!hasAttachment) {
+      <span aria-hidden="true" class="moe-attachment-input__browse">
+        @if (isValidating) {
+          جارٍ الفحص…
+        } @else {
+          {{ actionLabel }}
+        }
+      </span>
+    }
+  </button>
+
+  @if (hasAttachment && (!readonly || (isExistingAttachment && existingFile?.url))) {
+    <div class="moe-attachment-input__actions">
+      @if (!readonly) {
+        <button
+          (click)="openFilePicker()"
+          [attr.aria-describedby]="ariaDescribedBy"
+          [attr.aria-label]="pickerAriaLabel"
+          [disabled]="isDisabled || isBusy"
+          class="moe-attachment-input__browse"
+          type="button"
+        >
+          @if (isBusy) {
+            <ng-icon
+              aria-hidden="true"
+              class="moe-attachment-input__spinner"
+              name="tablerLoader2"
+              strokeWidth="1.9"
+            />
+            {{ isValidating ? 'جارٍ الفحص…' : actionLabel }}
+          } @else {
+            @if (hasAttachment) {
+              <ng-icon
+                aria-hidden="true"
+                name="tablerRefresh"
+                strokeWidth="1.9"
+              />
+            }
+            {{ actionLabel }}
+          }
+        </button>
+      }
+      @if (isExistingAttachment && existingFile?.url) {
+        <a
+          [attr.aria-label]="viewLabel + ': ' + (attachmentName ?? '')"
+          [href]="existingFile.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="moe-attachment-input__action moe-attachment-input__action--view"
+        >
+          <ng-icon
+            name="tablerExternalLink"
+            strokeWidth="2"
+            aria-hidden="true"
+          />
+
+          <span>{{ viewLabel }}</span>
+        </a>
+      }
+
+      @if (hasAttachment && removable && !readonly) {
+        <button
+          type="button"
+          class="
+            moe-attachment-input__action
+            moe-attachment-input__action--remove
+          "
+          [disabled]="isDisabled || isBusy"
+          [attr.aria-label]="
+            removeLabel +
+            ': ' +
+            (attachmentName ?? '')
+          "
+          (click)="removeAttachment()"
+        >
+          <ng-icon
+            name="tablerTrash"
+            strokeWidth="2"
+            aria-hidden="true"
+          />
+
+          <span>
+            {{ removeLabel }}
+          </span>
+        </button>
+      }
+    </div>
+  }
+</div>
+
+<input
+  #fileInput
+  class="moe-attachment-input__native"
+  [id]="inputId"
+  [attr.name]="name || null"
+  type="file"
+  tabindex="-1"
+  [attr.accept]="nativeAccept || null"
+  [disabled]="isDisabled || readonly || isBusy"
+  aria-hidden="true"
+  (change)="selectFile($event)"
+/>
+
+@if (effectiveError) {
+  <p
+    class="
+      moe-attachment-input__message
+      moe-attachment-input__message--error
+    "
+    [id]="errorId"
+    role="alert"
+  >
+    <ng-icon
+      name="tablerAlertCircle"
+      strokeWidth="2"
+      aria-hidden="true"
+    />
+
+    <span>
+      {{ effectiveError }}
+    </span>
+  </p>
+} @else if (hint) {
+  <p
+    class="
+      moe-attachment-input__message
+      moe-attachment-input__message--hint
+    "
+    [id]="hintId"
+  >
+    {{ hint }}
+  </p>
+}

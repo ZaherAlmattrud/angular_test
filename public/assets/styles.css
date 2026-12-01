@@ -1,0 +1,26 @@
+@import './theme/colors.css';
+@import './theme/foundations.css';
+@import 'tailwindcss';
+@import './theme/surfaces.css';
+@import './theme/brand.css';
+@import './theme/actions.css';
+@import './theme/data-display.css';
+@import './theme/forms.css';
+@import './theme/base.css';
+@import './theme/feedback.css';
+@import './theme/shadows.css';
+@import './theme/motion.css';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@source '../../src';
+
+
+/* Energy ERP global design-system entry.
+   Each imported file owns one concern so tokens can be reviewed and adjusted
+   without navigating a single large stylesheet.
+
+   Forest = primary, Wheat/Gold = secondary, Umber = tertiary.
+   Rose, Emerald, Amber, and Blue = functional support colors.
+*/
+
+

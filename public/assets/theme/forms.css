@@ -1,0 +1,395 @@
+/* Text input, checkbox, radio, and switch semantics. */
+
+@theme inline {
+
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-input-hover: var(--input-hover);
+  --color-input-focus: var(--input-focus);
+  --color-input-border-hover: var(--input-border-hover);
+  --color-input-foreground: var(--input-foreground);
+  --color-input-placeholder: var(--input-placeholder);
+
+  /* ------------------------------------------------------------------------
+     CHECKBOX TOKENS
+     ------------------------------------------------------------------------ */
+  --color-checkbox-background: var(--checkbox-background);
+  --color-checkbox-hover: var(--checkbox-hover);
+  --color-checkbox-border: var(--checkbox-border);
+  --color-checkbox-border-hover: var(--checkbox-border-hover);
+  --color-checkbox-checked-background: var(--checkbox-checked-background);
+  --color-checkbox-checked-hover: var(--checkbox-checked-hover);
+  --color-checkbox-checked-active: var(--checkbox-checked-active);
+  --color-checkbox-checked-border: var(--checkbox-checked-border);
+  --color-checkbox-mark: var(--checkbox-mark);
+  --color-checkbox-disabled-background: var(--checkbox-disabled-background);
+  --color-checkbox-disabled-border: var(--checkbox-disabled-border);
+  --color-checkbox-disabled-mark: var(--checkbox-disabled-mark);
+
+
+  /* ------------------------------------------------------------------------
+     RADIO TOKENS
+     ------------------------------------------------------------------------ */
+  --color-radio-background: var(--radio-background);
+  --color-radio-hover: var(--radio-hover);
+  --color-radio-border: var(--radio-border);
+  --color-radio-border-hover: var(--radio-border-hover);
+
+  --color-radio-checked-background: var(--radio-checked-background);
+  --color-radio-checked-hover: var(--radio-checked-hover);
+  --color-radio-checked-active: var(--radio-checked-active);
+  --color-radio-checked-border: var(--radio-checked-border);
+  --color-radio-dot: var(--radio-dot);
+
+
+  --color-radio-disabled-background: var(--radio-disabled-background);
+  --color-radio-disabled-border: var(--radio-disabled-border);
+  --color-radio-disabled-dot: var(--radio-disabled-dot);
+
+  /* ------------------------------------------------------------------------
+     SWITCH TOKENS
+     ------------------------------------------------------------------------ */
+  --color-switch-background: var(--switch-background);
+  --color-switch-hover: var(--switch-hover);
+  --color-switch-border: var(--switch-border);
+  --color-switch-border-hover: var(--switch-border-hover);
+
+  --color-switch-checked-background: var(--switch-checked-background);
+  --color-switch-checked-hover: var(--switch-checked-hover);
+  --color-switch-checked-active: var(--switch-checked-active);
+  --color-switch-checked-border: var(--switch-checked-border);
+
+  --color-switch-thumb: var(--switch-thumb);
+  --color-switch-thumb-checked: var(--switch-thumb-checked);
+
+
+  --color-switch-disabled-background: var(--switch-disabled-background);
+  --color-switch-disabled-border: var(--switch-disabled-border);
+  --color-switch-disabled-thumb: var(--switch-disabled-thumb);
+}
+
+@layer base {
+  :root {
+    --input: var(--border);
+    --input-background: var(--color-white);
+    --input-hover: var(--color-neutral-50);
+    --input-border-hover: var(--color-neutral-400);
+    --input-focus: var(--color-forest-500);
+    --input-foreground: oklch(0.204627 0 0);
+    --input-placeholder: var(--color-neutral-500);
+    --checkbox-background: var(--color-white);
+    --checkbox-hover: var(--color-neutral-50);
+    --checkbox-border: oklch(0.92494 0 10);
+    --checkbox-border-hover: var(--color-neutral-500);
+    --checkbox-checked-background: var(--color-forest-500);
+    --checkbox-checked-hover: var(--color-forest-600);
+    --checkbox-checked-active: var(--color-forest-700);
+    --checkbox-checked-border: var(--color-forest-500);
+    --checkbox-mark: var(--color-neutral-50);
+    --checkbox-disabled-background: var(--color-neutral-200);
+    --checkbox-disabled-border: var(--color-neutral-300);
+    --checkbox-disabled-mark: var(--color-neutral-500);
+    --radio-background: var(--color-white);
+    --radio-hover: var(--color-neutral-50);
+    --radio-border: oklch(0.92494 0 10);
+    --radio-border-hover: var(--color-neutral-500);
+    --radio-checked-background: var(--color-forest-500);
+    --radio-checked-hover: var(--color-forest-600);
+    --radio-checked-active: var(--color-forest-700);
+    --radio-checked-border: var(--color-forest-500);
+    --radio-dot: var(--color-neutral-50);
+    --radio-disabled-background: var(--color-neutral-200);
+    --radio-disabled-border: var(--color-neutral-300);
+    --radio-disabled-dot: var(--color-neutral-500);
+    --switch-background: var(--color-neutral-300);
+    --switch-hover: var(--color-neutral-400);
+    --switch-border: var(--color-neutral-400);
+    --switch-border-hover: var(--color-neutral-500);
+    --switch-checked-background: var(--color-forest-500);
+    --switch-checked-hover: var(--color-forest-600);
+    --switch-checked-active: var(--color-forest-700);
+    --switch-checked-border: var(--color-forest-500);
+    --switch-thumb: var(--color-white);
+    --switch-thumb-checked: var(--color-neutral-50);
+    --switch-disabled-background: var(--color-neutral-300);
+    --switch-disabled-border: var(--color-neutral-400);
+    --switch-disabled-thumb: var(--color-neutral-500);
+  }
+
+  :root[data-theme='dark'] {
+    --input: var(--border);
+    --input-background: var(--color-neutral-900);
+    --input-hover: var(--color-neutral-800);
+    --input-border-hover: var(--color-neutral-600);
+    --input-focus: var(--color-wheat-500);
+    --input-foreground: var(--color-neutral-100);
+    --input-placeholder: var(--color-neutral-400);
+    --checkbox-background: var(--color-neutral-800);
+    --checkbox-hover: var(--color-neutral-700);
+    --checkbox-border: var(--color-neutral-700);
+    --checkbox-border-hover: var(--color-neutral-500);
+    --checkbox-checked-background: var(--color-forest-500);
+    --checkbox-checked-hover: var(--color-forest-500);
+    --checkbox-checked-active: var(--color-forest-700);
+    --checkbox-checked-border: var(--color-forest-500);
+    --checkbox-mark: var(--color-neutral-50);
+    --checkbox-disabled-background: var(--color-neutral-600);
+    --checkbox-disabled-border: var(--color-neutral-700);
+    --checkbox-disabled-mark: var(--color-neutral-500);
+    --radio-background: var(--color-neutral-900);
+    --radio-hover: var(--color-neutral-800);
+    --radio-border: var(--color-neutral-500);
+    --radio-border-hover: var(--color-neutral-500);
+    --radio-checked-background: var(--color-forest-500);
+    --radio-checked-hover: var(--color-forest-500);
+    --radio-checked-active: var(--color-forest-700);
+    --radio-checked-border: var(--color-forest-500);
+    --radio-dot: var(--color-neutral-50);
+    --radio-disabled-background: var(--color-neutral-600);
+    --radio-disabled-border: var(--color-neutral-700);
+    --radio-disabled-dot: var(--color-neutral-500);
+    --switch-background: var(--color-neutral-800);
+    --switch-hover: var(--color-neutral-700);
+    --switch-border: var(--color-neutral-600);
+    --switch-border-hover: var(--color-neutral-600);
+    --switch-checked-background: var(--color-forest-500);
+    --switch-checked-hover: var(--color-forest-500);
+    --switch-checked-active: var(--color-forest-700);
+    --switch-checked-border: var(--color-forest-500);
+    --switch-thumb: var(--color-neutral-600);
+    --switch-thumb-checked: var(--color-neutral-200);
+    --switch-disabled-background: var(--color-neutral-600);
+    --switch-disabled-border: var(--color-neutral-700);
+    --switch-disabled-thumb: var(--color-neutral-500);
+  }
+
+
+  /* Native checkbox and radio controls */
+  input[type='checkbox']:not([role='switch']),
+  input[type='radio'] {
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-grid;
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 1rem;
+    place-content: center;
+    margin: 0;
+    border: 1px solid;
+    outline: 0;
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+      border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+      box-shadow var(--duration-fast, 120ms) var(--ease-standard, ease);
+  }
+
+  input[type='checkbox']:not([role='switch']) {
+    border-color: var(--checkbox-border);
+    border-radius: var(--radius-xs, 0.1875rem);
+    background: var(--checkbox-background);
+  }
+
+  input[type='checkbox']:not([role='switch'])::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.275rem;
+    border-bottom: 0.125rem solid var(--checkbox-mark);
+    border-left: 0.125rem solid var(--checkbox-mark);
+    transform: translateY(-0.0625rem) rotate(-45deg) scale(0);
+    transition: transform var(--duration-fast, 120ms) var(--ease-standard, ease);
+  }
+
+  input[type='checkbox']:not([role='switch']):hover:not(:disabled) {
+    border-color: var(--checkbox-border-hover);
+    background: var(--checkbox-hover);
+  }
+
+  input[type='checkbox']:not([role='switch']):checked,
+  input[type='checkbox']:not([role='switch']):indeterminate {
+    border-color: var(--checkbox-checked-border);
+    background: var(--checkbox-checked-background);
+  }
+
+  input[type='checkbox']:not([role='switch']):checked:hover:not(:disabled),
+  input[type='checkbox']:not([role='switch']):indeterminate:hover:not(:disabled) {
+    background: var(--checkbox-checked-hover);
+  }
+
+  input[type='checkbox']:not([role='switch']):checked:active:not(:disabled),
+  input[type='checkbox']:not([role='switch']):indeterminate:active:not(:disabled) {
+    background: var(--checkbox-checked-active);
+  }
+
+  input[type='checkbox']:not([role='switch']):checked::before {
+    transform: translateY(-0.0625rem) rotate(-45deg) scale(1);
+  }
+
+  input[type='checkbox']:not([role='switch']):indeterminate::before {
+    width: 0.5rem;
+    height: 0;
+    border: 0;
+    border-block-start: 0.125rem solid var(--checkbox-mark);
+    transform: scale(1);
+  }
+
+  input[type='radio'] {
+    border-color: var(--radio-border);
+    border-radius: 9999px;
+    background: var(--radio-background);
+  }
+
+  input[type='radio']::before {
+    content: '';
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: var(--radio-dot);
+    transform: scale(0);
+    transition: transform var(--duration-fast, 120ms) var(--ease-standard, ease);
+  }
+
+  input[type='radio']:hover:not(:disabled) {
+    border-color: var(--radio-border-hover);
+    background: var(--radio-hover);
+  }
+
+  input[type='radio']:checked {
+    border-color: var(--radio-checked-border);
+    background: var(--radio-checked-background);
+  }
+
+  input[type='radio']:checked:hover:not(:disabled) {
+    background: var(--radio-checked-hover);
+  }
+
+  input[type='radio']:checked:active:not(:disabled) {
+    background: var(--radio-checked-active);
+  }
+
+  input[type='radio']:checked::before {
+    transform: scale(1);
+  }
+
+  input[type='checkbox']:not([role='switch']):focus-visible,
+  input[type='radio']:focus-visible,
+  input[type='checkbox'][role='switch']:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring, var(--primary)) 24%, transparent);
+  }
+
+  input[type='checkbox']:not([role='switch']):disabled,
+  input[type='radio']:disabled {
+    border-color: var(--checkbox-disabled-border);
+    background: var(--checkbox-disabled-background);
+    cursor: not-allowed;
+  }
+
+  input[type='radio']:disabled {
+    border-color: var(--radio-disabled-border);
+    background: var(--radio-disabled-background);
+  }
+
+  input[type='checkbox']:not([role='switch']):disabled::before {
+    border-color: var(--checkbox-disabled-mark);
+  }
+
+  input[type='radio']:disabled::before {
+    background: var(--radio-disabled-dot);
+  }
+
+  /* Native checkbox exposed as a switch */
+  input[type='checkbox'][role='switch'] {
+    appearance: none;
+    box-sizing: border-box;
+    position: relative;
+    display: inline-block;
+    width: 1.75rem;
+    height: 1rem;
+    flex: 0 0 1.75rem;
+    margin: 0;
+    border: 1px solid var(--switch-border);
+    border-radius: var(--radius-full, 9999px);
+    outline: 0;
+    background: var(--switch-background);
+    vertical-align: middle;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+      border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+      box-shadow var(--duration-fast, 120ms) var(--ease-standard, ease);
+  }
+
+  input[type='checkbox'][role='switch']::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0.125rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--switch-thumb);
+    box-shadow: var(--shadow-xs, 0 1px 2px rgb(0 0 0 / 0.12));
+    transition:
+      background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+      transform var(--duration-fast, 120ms) var(--ease-standard, ease);
+  }
+
+  input[type='checkbox'][role='switch']:hover:not(:disabled) {
+    border-color: var(--switch-border-hover);
+    background: var(--switch-hover);
+  }
+
+  input[type='checkbox'][role='switch']:checked {
+    border-color: var(--switch-checked-border);
+    background: var(--switch-checked-background);
+  }
+
+  input[type='checkbox'][role='switch']:checked:hover:not(:disabled) {
+    background: var(--switch-checked-hover);
+  }
+
+  input[type='checkbox'][role='switch']:checked:active:not(:disabled) {
+    background: var(--switch-checked-active);
+  }
+
+  input[type='checkbox'][role='switch']:checked::before {
+    background: var(--switch-thumb-checked);
+    transform: translateX(0.75rem);
+  }
+
+  input[type='checkbox'][role='switch']:dir(rtl):checked::before {
+    transform: translateX(-0.75rem);
+  }
+
+  input[type='checkbox'][role='switch']:disabled {
+    border-color: var(--switch-disabled-border);
+    background: var(--switch-disabled-background);
+    cursor: not-allowed;
+  }
+
+  input[type='checkbox'][role='switch']:disabled::before {
+    background: var(--switch-disabled-thumb);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input[type='checkbox'],
+    input[type='radio'],
+    input[type='checkbox']::before,
+    input[type='radio']::before {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    input[type='checkbox'],
+    input[type='radio'] {
+      appearance: auto;
+    }
+
+    input[type='checkbox']::before,
+    input[type='radio']::before {
+      content: none;
+    }
+  }
+}

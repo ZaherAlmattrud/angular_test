@@ -1,0 +1,80 @@
+/* Global element defaults that consume the design tokens. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-qomra), system-ui;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Color already inherits by default; this makes the typography contract
+     explicit without competing with component and utility styles. */
+  :where(h1, h2, h3, h4, h5, h6, p) {
+    color: inherit;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--input-foreground) !important;
+    caret-color: var(--input-foreground);
+    box-shadow: 0 0 0 1000px var(--input-background) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--input-background) inset !important;
+    transition: background-color 9999s ease-out;
+  }
+
+  ::selection {
+    background: var(--selected);
+    color: var(--selected-foreground);
+  }
+
+  * {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+            light-dark(
+                    color-mix(in oklab, var(--primary) 30%, transparent),
+                    color-mix(in oklab, var(--secondary) 30%, transparent)
+            ) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+
+    background-color: light-dark(
+            color-mix(in oklab, var(--primary) 30%, transparent),
+            color-mix(in oklab, var(--secondary) 30%, transparent)
+    );
+
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: light-dark(
+            color-mix(in oklab, var(--primary-hover) 55%, transparent),
+            color-mix(in oklab, var(--secondary-hover) 55%, transparent)
+    );
+  }
+}

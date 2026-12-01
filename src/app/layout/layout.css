@@ -1,0 +1,119 @@
+:host {
+  --app-sidebar-expanded-width: 17.5rem;
+  --app-sidebar-collapsed-width: 4rem;
+  --app-header-height: 3.75rem;
+  --app-page-padding: clamp(0.875rem, 1.5vw, 1.5rem);
+  display: block;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  background: var(--scrim);
+}
+
+.moe-layout {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Ensure content sits above background */
+  isolation: isolate;
+  min-width: 0;
+  transition: padding-inline-start var(--duration-slow) var(--ease-standard);
+}
+
+/* Background pattern — unified across all pages.
+   Base: theme surface color (white light / neutral-900 dark).
+   Pattern: brand SVG layered on top via ::before. */
+.moe-layout-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Unified surface color — every page gets this as default background */
+  background-color: var(--surface);
+}
+
+/* Pattern sits above the surface color.
+   Opacity reduced so body text stays readable. */
+.moe-layout-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/brand/backgrounds/bg.svg');
+  background-repeat: repeat;
+  background-size: 600px;
+  background-position: center;
+  /* Light mode pattern opacity — subtle enough for text readability */
+  opacity: 0.06;
+  filter: none;
+  pointer-events: none;
+}
+
+/* Dark mode: slightly higher so the wheat pattern reads against dark surfaces,
+   but kept low enough for readability. */
+@media (prefers-color-scheme: dark) {
+  .moe-layout-bg::before {
+    opacity: 0.06;
+    filter: brightness(1.2) saturate(1.05);
+  }
+}
+
+/* Force dark mode (when user explicitly selects dark) */
+:root[data-theme="dark"] .moe-layout-bg::before,
+[data-theme="dark"] .moe-layout-bg::before {
+  opacity: 0.06;
+  filter: brightness(1.2) saturate(1.05);
+}
+
+/* Force light mode (when user explicitly selects light) */
+:root[data-theme="light"] .moe-layout-bg::before,
+[data-theme="light"] .moe-layout-bg::before {
+  opacity: 0.06;
+  filter: none;
+}
+
+/* Main content area — transparent so the unified layout background shows through */
+.moe-layout-main {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+@media (min-width: 80rem) {
+  :host {
+    --app-header-height: 4.35rem;
+  }
+
+  .moe-layout {
+    padding-inline-start: var(--app-sidebar-expanded-width);
+  }
+
+  .moe-layout.sidebar-collapsed {
+    padding-inline-start: var(--app-sidebar-collapsed-width);
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+}
+
+/* Reduce motion: disable any potential animation on background */
+@media (prefers-reduced-motion: reduce) {
+  .moe-layout,
+  .moe-layout-bg::before {
+    transition: none;
+  }
+}
+
+/* Print styles: hide background pattern */
+@media print {
+  .moe-layout-bg {
+    display: none;
+  }
+}

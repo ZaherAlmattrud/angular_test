@@ -1,0 +1,341 @@
+@if (label) {
+  <label
+    class="moe-multi-select__label"
+    [class.moe-multi-select__label--sm]="size === 'sm'"
+    [class.moe-multi-select__label--md]="size === 'md'"
+    [class.moe-multi-select__label--lg]="size === 'lg'"
+    [id]="labelId"
+    [for]="triggerId"
+  >
+    {{ label }} @if (required) {
+    <span class="moe-multi-select__required" aria-hidden="true"> * </span>
+  }
+  </label>
+}
+
+<button
+  #multiSelectOrigin
+  type="button"
+  role="combobox"
+  class="moe-multi-select__control moe-multi-select__trigger"
+  aria-haspopup="listbox"
+  [id]="triggerId"
+  [attr.name]="name || null"
+  [attr.aria-label]="ariaLabel || null"
+  [attr.aria-labelledby]="
+    ariaLabel
+      ? null
+      : label
+        ? labelId
+        : null
+  "
+  [attr.aria-controls]="
+    isOpen ? listboxId : null
+  "
+  [attr.aria-expanded]="isOpen"
+  [attr.aria-invalid]="
+    invalid ? 'true' : null
+  "
+  [attr.aria-required]="
+    required ? 'true' : null
+  "
+  [attr.aria-describedby]="
+    ariaDescribedBy
+  "
+  [attr.aria-activedescendant]="
+    activeOptionId
+  "
+  [attr.aria-busy]="
+    loading ? 'true' : null
+  "
+  [class.moe-multi-select__control--sm]="
+    size === 'sm'
+  "
+  [class.moe-multi-select__control--md]="
+    size === 'md'
+  "
+  [class.moe-multi-select__control--lg]="
+    size === 'lg'
+  "
+  [class.is-invalid]="invalid"
+  [class.is-disabled]="isDisabled"
+  [class.is-loading]="loading"
+  [class.is-open]="isOpen"
+  [disabled]="isDisabled"
+  [moeTooltip]="displayLabel"
+  [moeTooltipDisabled]="isOpen"
+  (click)="toggleOpen()"
+  (blur)="markTouched()"
+  (keydown)="handleKeydown($event)"
+>
+  <span
+    class="moe-multi-select__value"
+    [class.moe-multi-select__value--placeholder]="
+      isPlaceholderVisible
+    "
+  >
+    {{ displayLabel }}
+  </span>
+
+  <span class="moe-multi-select__indicator" aria-hidden="true">
+    @if (loading) {
+      <ng-icon
+        class="moe-multi-select__spinner"
+        name="tablerLoader2"
+        strokeWidth="2.25"
+        aria-hidden="true"
+      />
+    } @else {
+      <ng-icon name="tablerChevronDown" strokeWidth="2" aria-hidden="true" />
+    }
+  </span>
+</button>
+
+@if (selectedOptions.length > 0) {
+  <div
+    class="moe-multi-select__badges"
+    role="list"
+    [attr.aria-label]="
+      selectedValuesLabel
+    "
+  >
+    @for (option of displayedSelectedOptions; track optionId(option)) {
+      <span
+        class="moe-multi-select__badge"
+        role="listitem"
+        [moeTooltip]="option.label"
+      >
+    <span class="moe-multi-select__badge-label"> {{ option.label }} </span>
+
+    <button
+      type="button"
+      class="moe-multi-select__badge-remove"
+      [attr.aria-label]="
+            removeLabel +
+            ' ' +
+            option.label
+          "
+      [disabled]="isDisabled"
+      (click)="
+            removeOption(
+              option,
+              $event
+            )
+          "
+    >
+      <ng-icon name="tablerX" strokeWidth="2.25" aria-hidden="true" />
+    </button>
+  </span>
+    }
+    @if (hiddenSelectedOptions.length > 0) {
+      <span
+        class="moe-multi-select__badge moe-multi-select__badge--overflow"
+        role="listitem"
+        tabindex="0"
+        [attr.aria-label]="selectionOverflowLabel"
+        [moeTooltip]="selectionOverflowTooltip"
+      >
+    {{ selectionOverflowLabel }}
+
+        <ng-icon
+          class="moe-multi-select__overflow-info"
+          name="tablerInfoCircle"
+          strokeWidth="2"
+          aria-hidden="true"
+        />
+  </span>
+    }
+  </div>
+}
+@if (invalid && errorMessage) {
+  <div class="moe-multi-select__messages">
+    <p
+      class="moe-multi-select__message moe-multi-select__message--error"
+      [id]="errorId"
+    >
+      {{ errorMessage }}
+    </p>
+  </div>
+} @else if (hint) {
+  <div class="moe-multi-select__messages">
+    <p class="moe-multi-select__message" [id]="hintId">{{ hint }}</p>
+  </div>
+}
+@if (isOpen) {
+  <!-- Origin width must remain stable while this overlay is open. -->
+  <ng-template
+    #connectedOverlay="cdkConnectedOverlay"
+    cdkConnectedOverlayMatchWidth
+    [cdkConnectedOverlay]="{
+      origin: multiSelectOrigin,
+      usePopover: 'inline'
+    }"
+    [cdkConnectedOverlayOpen]="true"
+    [cdkConnectedOverlayPositions]="overlayPositions"
+    [cdkConnectedOverlayScrollStrategy]="overlayScrollStrategy"
+    [cdkConnectedOverlayHasBackdrop]="false"
+    [cdkConnectedOverlayPush]="false"
+    [cdkConnectedOverlayLockPosition]="false"
+    [cdkConnectedOverlayFlexibleDimensions]="false"
+    [cdkConnectedOverlayGrowAfterOpen]="false"
+    [cdkConnectedOverlayViewportMargin]="8"
+    cdkAttachPopoverAsChild
+    (attach)="onOverlayAttach()"
+    (overlayOutsideClick)="handleOutsideClick($event)"
+    (overlayKeydown)="handleOverlayKeydown($event)"
+    (detach)="onOverlayDetach()"
+  >
+    <div
+      class="moe-multi-select__panel"
+      [attr.dir]="overlayDirection">
+      @if (searchable) {
+        <div class="moe-multi-select__search">
+          <ng-icon name="tablerSearch" aria-hidden="true" />
+
+          <input
+            type="search"
+            role="searchbox"
+            class="moe-multi-select__search-input"
+            autocomplete="off"
+            [value]="searchQuery"
+            [placeholder]="
+            searchPlaceholder
+          "
+            [attr.aria-label]="
+            searchAriaLabel
+          "
+            [attr.aria-controls]="
+            listboxId
+          "
+            [attr.aria-activedescendant]="
+            activeOptionId
+          "
+            (input)="onSearch($event)"
+            (keydown)="
+            handleSearchKeydown(
+              $event
+            )
+          "
+          />
+        </div>
+      }
+
+      <div
+        class="moe-multi-select__listbox"
+        [id]="listboxId"
+        role="listbox"
+        aria-multiselectable="true"
+        [attr.aria-labelledby]="
+        label
+          ? labelId
+          : triggerId
+      "
+      >
+        @if (hasOptions) {
+          @for (group of visibleGroups; track group) {
+            <div
+              class="moe-multi-select__group"
+              role="group"
+              [attr.aria-label]="
+              group.label
+            "
+            >
+              <p class="moe-multi-select__group-label">{{ group.label }}</p>
+
+              @for (option of visibleGroupOptions(group); track option) {
+                <ng-container
+                  [ngTemplateOutlet]="
+                  optionTemplate
+                "
+                  [ngTemplateOutletContext]="{
+                  $implicit: option,
+                  groupDisabled:
+                    group.disabled ===
+                    true,
+                }"
+                />
+              }
+            </div>
+          }
+          @for (option of visibleOptions; track option) {
+            <ng-container
+              [ngTemplateOutlet]="
+              optionTemplate
+            "
+              [ngTemplateOutletContext]="{
+              $implicit: option,
+              groupDisabled: false,
+            }"
+            />
+          }
+        } @else {
+          <p class="moe-multi-select__empty">
+            {{ searchQuery.trim() ? noResultsLabel : emptyLabel }}
+          </p>
+        }
+      </div>
+    </div>
+  </ng-template>
+}
+
+<ng-template #optionTemplate let-option let-groupDisabled="groupDisabled">
+  <button
+    type="button"
+    role="option"
+    tabindex="-1"
+    class="moe-multi-select__option"
+    [moeTooltip]="option.label"
+    [id]="optionId(option)"
+    [class.is-selected]="
+      isSelected(option)
+    "
+    [class.is-active]="
+      isActive(option)
+    "
+    [disabled]="
+      isOptionDisabled(
+        option,
+        groupDisabled
+      )
+    "
+    [attr.aria-selected]="
+      isSelected(option)
+    "
+    (click)="
+      toggleOption(
+        option,
+        groupDisabled
+      )
+    "
+    (mouseenter)="
+      setActiveOption(
+        option,
+        groupDisabled
+      )
+    "
+  >
+    <span
+      class="moe-multi-select__option-label"
+      [class.moe-multi-select__option-label--wrap]="
+        option.wrapLabel
+      "
+    >
+      @for (part of optionLabelParts(option.label); track $index) {
+        @if (part.highlighted) {
+          <mark class="moe-multi-select__match"> {{ part.text }} </mark>
+        } @else {
+          {{ part.text }}
+        }
+      }
+    </span>
+
+    @if (isSelected(option)) {
+      <ng-icon
+        class="moe-multi-select__option-check"
+        name="tablerCheck"
+        strokeWidth="2.25"
+        aria-hidden="true"
+      />
+    }
+  </button>
+</ng-template>

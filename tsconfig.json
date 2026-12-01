@@ -1,0 +1,45 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "paths": {
+      "@moe/shared/ui": ["./src/app/lib/ui/src/index.ts"],
+      "@moe/shared/ui/actions": ["./src/app/lib/ui/src/lib/actions.entry.ts"],
+      "@moe/shared/ui/forms": ["./src/app/lib/ui/src/lib/forms.entry.ts"],
+      "@moe/shared/ui/overlays": ["./src/app/lib/ui/src/lib/overlays.entry.ts"],
+      "@moe/shared/ui/navigation": ["./src/app/lib/ui/src/lib/navigation.entry.ts"],
+      "@moe/shared/ui/motion": ["./src/app/lib/ui/src/lib/motion.entry.ts"],
+      "@moe/shared/ui/feedback": ["./src/app/lib/ui/src/lib/feedback.entry.ts"],
+      "@moe/shared/validation": ["./src/app/lib/validation/index.ts"],
+      "@moe/shared/theme": ["./src/app/lib/theme/index.ts"],
+      "@moe/core": ["./src/app/core/index.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}

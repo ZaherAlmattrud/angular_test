@@ -1,0 +1,245 @@
+:host {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 0.3125rem;
+  color: var(--foreground, #171717);
+  direction: inherit;
+  font-family: inherit;
+  text-align: start;
+}
+
+:host(.moe-input-host--disabled) {
+  cursor: not-allowed;
+}
+
+.moe-input__label {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.1875rem;
+  color: var(--foreground, #171717);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+}
+
+.moe-input__label--sm {
+  font-size: 0.6875rem;
+}
+.moe-input__label--md {
+  font-size: 0.75rem;
+}
+.moe-input__label--lg {
+  font-size: 0.8125rem;
+}
+
+.moe-input__required {
+  color: var(--danger-text, #9f1239);
+}
+
+.moe-input__control {
+  --moe-input-action-size: 1.25rem;
+  --moe-input-icon-size: 0.875rem;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--input, var(--border, #e5e5e5));
+  border-radius: var(--radius-md, 0.375rem);
+  background: var(--input-background, var(--surface, #fff));
+  color: var(--input-foreground, var(--foreground, #171717));
+  direction: inherit;
+  box-shadow: 0 1px 2px
+    color-mix(in oklab, var(--foreground, #171717) 4%, transparent);
+  transition:
+    background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    border-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    box-shadow var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-input__control:hover:not(.is-disabled):not(.is-invalid):not(.is-readonly) {
+  border-color: var(--input-border-hover, var(--border-strong, #d4d4d4));
+  background: var(--input-hover, var(--surface-hover, #fafafa));
+}
+
+.moe-input__control:focus-within:not(.is-disabled) {
+  border-color: var(--input-focus, var(--primary, #0d4a3f));
+  background: var(--input-background, var(--surface, #fff));
+  box-shadow:
+    0 0 0 2px var(--surface-elevated, #fff),
+    0 0 0 4px var(--ring, var(--primary, #0d4a3f));
+}
+
+.moe-input__control.is-invalid {
+  border-color: var(--danger-border, var(--danger-fill, #be123c));
+  box-shadow: 0 0 0 1px
+    color-mix(in oklab, var(--danger-fill, #be123c) 18%, transparent);
+}
+
+.moe-input__control.is-invalid:focus-within:not(.is-disabled) {
+  border-color: var(--danger-fill, #be123c);
+  box-shadow:
+    0 0 0 2px var(--surface-elevated, #fff),
+    0 0 0 4px var(--danger-fill, #be123c);
+}
+
+.moe-input__control.is-readonly:not(.is-disabled) {
+  background: var(--surface-subtle, #fafafa);
+  box-shadow: none;
+}
+
+.moe-input__control.is-disabled {
+  border-color: var(--disabled-border, #e5e5e5);
+  background: var(--disabled, #f5f5f5);
+  color: var(--disabled-foreground, #a3a3a3);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.moe-input__control--sm {
+  min-height: 1.75rem;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.6875rem;
+}
+
+.moe-input__control--md {
+  --moe-input-action-size: 1.375rem;
+  --moe-input-icon-size: 0.9375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.moe-input__control--lg {
+  --moe-input-action-size: 1.5rem;
+  --moe-input-icon-size: 1rem;
+  min-height: 2.25rem;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.moe-input__native {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--input-focus, var(--danger-fill, #0d4a3f));
+  font: inherit;
+  line-height: 1.25;
+
+  text-align: start;
+}
+
+.moe-input__native::placeholder {
+  color: var(--input-placeholder, var(--foreground-placeholder, #737373));
+  opacity: 1;
+}
+
+.moe-input__native:disabled {
+  cursor: not-allowed;
+}
+
+.moe-input__native[type='search'] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.moe-input__native[type='search']::-webkit-search-decoration,
+.moe-input__native[type='search']::-webkit-search-cancel-button,
+.moe-input__native[type='search']::-webkit-search-results-button,
+.moe-input__native[type='search']::-webkit-search-results-decoration {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.moe-input__addon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground-muted, #525252);
+  direction: inherit;
+  line-height: 1;
+}
+
+.moe-input__addon:empty {
+  display: none;
+}
+
+.is-disabled .moe-input__addon {
+  color: var(--disabled-foreground, #a3a3a3);
+}
+
+.moe-input__action {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: var(--moe-input-action-size);
+  height: var(--moe-input-action-size);
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm, 0.25rem);
+  background: transparent;
+  color: var(--foreground-muted, #525252);
+  cursor: pointer;
+  line-height: 0;
+  transition:
+    background-color var(--duration-fast, 120ms) var(--ease-standard, ease),
+    color var(--duration-fast, 120ms) var(--ease-standard, ease);
+}
+
+.moe-input__action ng-icon {
+  --ng-icon__size: var(--moe-input-icon-size) !important;
+}
+
+.moe-input__action:hover:not(:disabled) {
+  background: var(--surface-active, #f5f5f5);
+  color: var(--foreground, #171717);
+}
+
+.moe-input__action:focus-visible {
+  outline: 2px solid var(--ring, var(--primary, #0d4a3f));
+  outline-offset: 1px;
+}
+
+.moe-input__action:disabled {
+  color: var(--disabled-foreground, #a3a3a3);
+  cursor: not-allowed;
+}
+
+.moe-input__messages {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.moe-input__message {
+  min-height: 0.875rem;
+  margin: 0;
+  color: var(--foreground-subtle, #737373);
+  direction: inherit;
+  font-size: 0.65rem;
+  line-height: 1.35;
+  text-align: start;
+}
+
+.moe-input__message--error {
+  color: var(--danger-text, #9f1239);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moe-input__control,
+  .moe-input__action {
+    transition: none;
+  }
+}

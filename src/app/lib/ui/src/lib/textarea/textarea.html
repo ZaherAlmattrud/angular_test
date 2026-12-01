@@ -1,0 +1,65 @@
+@if (label) {
+<label
+  class="moe-textarea__label"
+  [class.moe-textarea__label--sm]="size === 'sm'"
+  [class.moe-textarea__label--md]="size === 'md'"
+  [class.moe-textarea__label--lg]="size === 'lg'"
+  [for]="textareaId"
+>
+  <span>{{ label }}</span>
+  @if (required) {
+  <span class="moe-textarea__required" aria-hidden="true">*</span> }
+</label>
+}
+
+<textarea
+  #textarea
+  class="moe-textarea__control"
+  [class.moe-textarea__control--sm]="size === 'sm'"
+  [class.moe-textarea__control--md]="size === 'md'"
+  [class.moe-textarea__control--lg]="size === 'lg'"
+  [class.is-invalid]="invalid"
+  [class.is-disabled]="isDisabled"
+  [class.is-readonly]="readonly"
+  [class.resize-none]="resize === 'none'"
+  [class.resize-vertical]="resize === 'vertical'"
+  [class.resize-horizontal]="resize === 'horizontal'"
+  [class.resize-both]="resize === 'both'"
+  [id]="textareaId"
+  [attr.name]="name || null"
+  [attr.aria-label]="ariaLabel || null"
+  [attr.aria-invalid]="invalid ? 'true' : null"
+  [attr.aria-required]="required ? 'true' : null"
+  [attr.aria-readonly]="readonly ? 'true' : null"
+  [attr.aria-describedby]="ariaDescribedBy"
+  [attr.maxlength]="maxLength"
+  [attr.placeholder]="placeholder || null"
+  [rows]="rows"
+  [required]="required"
+  [readOnly]="readonly"
+  [disabled]="isDisabled"
+  [value]="value"
+  (input)="handleInput($event)"
+  (blur)="handleBlur()"
+></textarea>
+
+@if ((invalid && errorMessage) || hint || showCharacterCount) {
+<div class="moe-textarea__messages">
+  @if (invalid && errorMessage) {
+  <p
+    class="moe-textarea__message moe-textarea__message--error"
+    [id]="errorId"
+    role="alert"
+  >
+    {{ errorMessage }}
+  </p>
+  } @else if (hint) {
+  <p class="moe-textarea__message" [id]="hintId">{{ hint }}</p>
+  }
+  @if (showCharacterCount) {
+    <span [id]="characterCountId" class="moe-textarea__counter">
+    <bdi dir="ltr">{{ value.length }} / {{ maxLength }}</bdi>
+  </span>
+  }
+</div>
+}

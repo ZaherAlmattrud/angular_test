@@ -1,0 +1,53 @@
+/* Brand fills, surfaces, borders, and theme-aware accent text.
+   Gold names are reserved for values that remain Wheat/Gold in both themes.
+   Brand text changes hue by theme to preserve the intended visual identity. */
+
+@theme inline {
+  --color-gold: var(--color-wheat-500);
+  --color-gold-hover: var(--color-wheat-600);
+  --color-gold-active: var(--color-wheat-700);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-muted: var(--gold-muted);
+  --color-gold-line: var(--gold-line);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-on-gold: var(--on-gold);
+
+  --color-brand-text: var(--brand-text);
+  --color-brand-text-strong: var(--brand-text-strong);
+  --color-brand-border: var(--brand-border);
+}
+
+@layer base {
+  :root {
+    --gold-soft: var(--color-wheat-200);
+    --gold-muted: var(--color-wheat-300);
+    --gold-line: var(--color-wheat-400);
+    --gold-foreground: var(--color-neutral-950);
+    --on-gold: var(--color-neutral-950);
+    --brand-text: var(--color-forest-400);
+    --brand-text-strong: var(--color-forest-500);
+    --brand-border: var(--color-forest-500);
+  }
+
+  :root[data-theme='dark'] {
+    --gold-soft: color-mix(
+      in oklab,
+      var(--color-wheat-950) 72%,
+      var(--color-neutral-950)
+    );
+    --gold-muted: color-mix(
+      in oklab,
+      var(--color-wheat-900) 62%,
+      var(--color-neutral-900)
+    );
+    --gold-line: color-mix(
+      in oklab,
+      var(--color-wheat-700) 68%,
+      var(--color-neutral-700)
+    );
+    --gold-foreground: var(--color-wheat-200);
+    --on-gold: var(--color-neutral-950);
+    --brand-text: var(--color-wheat-400);
+    --brand-text-strong: var(--color-wheat-500);
+  }
+}

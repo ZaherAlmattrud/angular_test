@@ -1,0 +1,34 @@
+//.footer-pattern {
+//  background: light-dark(var(--primary), var(--surface-inverse));
+//  opacity: 0.11;
+//  mask-image: url('/assets/illustrations/footer-pattern.svg');
+//  mask-position: center bottom;
+//  mask-size: auto 100%;
+//  mask-repeat: repeat-x;
+//}
+
+/*
+ALTERNATE: building-shaped footer, Primary in both themes.
+Uncomment this block AND the alternate HTML block in footer.html.
+*/
+
+.footer-default {
+  display: none;
+}
+
+.footer-skyline,
+.footer-body {
+  background: light-dark(color-mix(var(--primary) 80%, var(--surface-sunken)), color-mix(var(--surface-elevated) 100%, var(--surface-inverse) 30%));
+}
+
+.footer-body {
+  color: var(--primary-foreground);
+}
+
+.footer-skyline {
+  mask-image: url('/assets/brand/illustrations/footer-pattern.svg');
+  mask-position: center bottom;
+  mask-size: auto 110%;
+  mask-repeat: repeat-x;
+
+}

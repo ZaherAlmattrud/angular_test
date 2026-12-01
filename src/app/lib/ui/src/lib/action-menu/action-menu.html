@@ -1,0 +1,75 @@
+<!-- eslint-disable @angular-eslint/template/mouse-events-have-key-events -->
+<span class="moe-action-menu" [dir]="direction">
+  <!-- ===================================================
+       Trigger
+       =================================================== -->
+
+  <button
+    ngMenuTrigger
+    #origin
+    #trigger="ngMenuTrigger"
+    type="button"
+    class="moe-action-menu__trigger"
+    [menu]="ariaMenu"
+    [disabled]="disabled"
+    [softDisabled]="false"
+    [class.is-open]="trigger.expanded()"
+    [attr.aria-label]="ariaLabel || null"
+    [attr.title]="title || null"
+  >
+    <ng-content select="[moeActionMenuTrigger]" />
+  </button>
+
+  <!-- ===================================================
+       Overlay
+       =================================================== -->
+
+  <ng-template
+    #connectedOverlay="cdkConnectedOverlay"
+    [cdkConnectedOverlayOpen]="trigger.expanded()"
+    [cdkConnectedOverlay]="{
+      origin,
+      usePopover: 'inline'
+    }"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayScrollStrategy]="overlayScrollStrategy"
+    [cdkConnectedOverlayPush]="false"
+    [cdkConnectedOverlayLockPosition]="false"
+    [cdkConnectedOverlayFlexibleDimensions]="false"
+    [cdkConnectedOverlayGrowAfterOpen]="false"
+    [cdkConnectedOverlayViewportMargin]="8"
+    cdkConnectedOverlayPanelClass="moe-action-menu-overlay-pane"
+    cdkAttachPopoverAsChild
+    (attach)="onOverlayAttach()"
+    (detach)="onOverlayDetach()"
+    (overlayOutsideClick)="onOutsideClick()"
+  >
+    <!-- =================================================
+         Actual visual menu
+         ================================================= -->
+
+    <div
+      class="moe-action-menu__panel"
+      role="menu"
+      [id]="ariaMenu.id()"
+      [attr.tabindex]="ariaMenu.tabIndex()"
+      [attr.data-visible]="ariaMenu.visible()"
+      [attr.aria-label]="menuLabel || ariaLabel || null"
+      [attr.dir]="direction"
+      [style.width]="panelWidth"
+      [style.max-width]="panelMaxWidth"
+      (click)="onMenuClick($event)"
+      (keydown)="onMenuKeydown($event)"
+      (mouseover)="onMenuMouseOver($event)"
+      (mouseout)="onMenuMouseOut($event)"
+      (focusin)="onMenuFocusIn($event)"
+      (focusout)="onMenuFocusOut($event)"
+    >
+      <ng-template ngMenuContent>
+        <ng-content />
+      </ng-template>
+    </div>
+  </ng-template>
+</span>
+
+<!-- eslint-enable @angular-eslint/template/mouse-events-have-key-events -->

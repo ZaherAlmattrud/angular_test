@@ -1,0 +1,154 @@
+/* Danger, success, warning, and information semantics. */
+
+@theme inline {
+    /* ------------------------------------------------------------------------
+       FUNCTIONAL STATUS TOKENS
+       ------------------------------------------------------------------------ */
+    --color-danger-bg: var(--danger-bg);
+    --color-danger-border: var(--danger-border);
+    --color-danger-text: var(--danger-text);
+    --color-danger-fill: var(--danger-fill);
+    --color-danger-fill-hover: var(--danger-fill-hover);
+    --color-danger-fill-active: var(--danger-fill-active);
+    --color-danger-on-fill: var(--danger-on-fill);
+
+    --color-success-bg: var(--success-bg);
+    --color-success-border: var(--success-border);
+    --color-success-text: var(--success-text);
+    --color-success-fill: var(--success-fill);
+    --color-success-fill-hover: var(--success-fill-hover);
+    --color-success-fill-active: var(--success-fill-active);
+    --color-success-on-fill: var(--success-on-fill);
+
+    --color-warning-bg: var(--warning-bg);
+    --color-warning-border: var(--warning-border);
+    --color-warning-text: var(--warning-text);
+    --color-warning-fill: var(--warning-fill);
+    --color-warning-fill-hover: var(--warning-fill-hover);
+    --color-warning-fill-active: var(--warning-fill-active);
+    --color-warning-on-fill: var(--warning-on-fill);
+
+    --color-info-bg: var(--info-bg);
+    --color-info-border: var(--info-border);
+    --color-info-text: var(--info-text);
+    --color-info-fill: var(--info-fill);
+    --color-info-fill-hover: var(--info-fill-hover);
+    --color-info-fill-active: var(--info-fill-active);
+    --color-info-on-fill: var(--info-on-fill);
+
+    /* Backward-friendly aliases */
+    --color-danger: var(--danger-fill);
+    --color-danger-foreground: var(--danger-on-fill);
+    --color-success: var(--success-fill);
+    --color-success-foreground: var(--success-on-fill);
+    --color-warning: var(--warning-fill);
+    --color-warning-foreground: var(--warning-on-fill);
+    --color-info: var(--info-fill);
+    --color-info-foreground: var(--info-on-fill);
+
+    --color-danger-line: var(--danger-border);
+}
+
+@layer base {
+  :root {
+    --danger-bg: var(--color-rose-50);
+    --danger-border: var(--color-rose-400);
+    --danger-text: var(--color-rose-900);
+    --danger-fill: var(--color-rose-700);
+    --danger-fill-hover: var(--color-rose-800);
+    --danger-fill-active: var(--color-rose-900);
+    --danger-on-fill: var(--color-neutral-50);
+    --success-bg: var(--color-emerald-100);
+    --success-border: var(--color-emerald-300);
+    --success-text: var(--color-emerald-800);
+    --success-fill: var(--color-emerald-700);
+    --success-fill-hover: var(--color-emerald-800);
+    --success-fill-active: var(--color-emerald-900);
+    --success-on-fill: var(--color-neutral-50);
+    --warning-bg: var(--color-amber-200);
+    --warning-border: var(--color-amber-500);
+    --warning-text: var(--color-amber-800);
+    --warning-fill: var(--color-amber-500);
+    --warning-fill-hover: var(--color-amber-600);
+    --warning-fill-active: color-mix(
+      in oklab,
+      var(--color-amber-600) 75%,
+      var(--color-amber-700)
+    );
+    --warning-on-fill: var(--color-neutral-950);
+    --info-bg: var(--color-blue-100);
+    --info-border: var(--color-blue-300);
+    --info-text: var(--color-blue-800);
+    --info-fill: var(--color-blue-700);
+    --info-fill-hover: var(--color-blue-800);
+    --info-fill-active: var(--color-blue-900);
+    --info-on-fill: var(--color-neutral-50);
+  }
+
+  :root[data-theme='dark'] {
+    --danger-bg: color-mix(
+      in oklab,
+      var(--color-rose-500) 20%,
+      var(--surface-elevated)
+    );
+    --danger-border: color-mix(
+      in oklab,
+      var(--color-rose-500) 42%,
+      var(--border-subtle)
+    );
+    --danger-text: var(--color-rose-300);
+    --danger-fill: var(--color-rose-700);
+    --danger-fill-hover: var(--color-rose-800);
+    --danger-fill-active: var(--color-rose-900);
+    --danger-on-fill: var(--color-neutral-50);
+    --success-bg: color-mix(
+      in oklab,
+      var(--color-emerald-500) 20%,
+      var(--surface-elevated)
+    );
+    --success-border: color-mix(
+      in oklab,
+      var(--color-emerald-500) 42%,
+      var(--border-subtle)
+    );
+    --success-text: var(--color-emerald-300);
+    --success-fill: var(--color-emerald-700);
+    --success-fill-hover: var(--color-emerald-800);
+    --success-fill-active: var(--color-emerald-900);
+    --success-on-fill: var(--color-neutral-50);
+    --warning-bg: color-mix(
+      in oklab,
+      var(--color-amber-500) 40%,
+      var(--surface-elevated)
+    );
+    --warning-border: color-mix(
+      in oklab,
+      var(--color-amber-500) 42%,
+      var(--border-subtle)
+    );
+    --warning-text: var(--color-amber-300);
+    --warning-fill: var(--color-amber-500);
+    --warning-fill-hover: var(--color-amber-600);
+    --warning-fill-active: color-mix(
+      in oklab,
+      var(--color-amber-600) 75%,
+      var(--color-amber-700)
+    );
+    --warning-on-fill: var(--color-neutral-950);
+    --info-bg: color-mix(
+      in oklab,
+      var(--color-blue-500) 20%,
+      var(--surface-elevated)
+    );
+    --info-border: color-mix(
+      in oklab,
+      var(--color-blue-500) 42%,
+      var(--border-subtle)
+    );
+    --info-text: var(--color-blue-300);
+    --info-fill: var(--color-blue-700);
+    --info-fill-hover: var(--color-blue-800);
+    --info-fill-active: var(--color-blue-900);
+    --info-on-fill: var(--color-neutral-50);
+  }
+}

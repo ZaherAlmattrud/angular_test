@@ -1,0 +1,185 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 280 520"
+  width="280"
+  height="520"
+  fill="none"
+  role="presentation"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMax meet"
+>
+  <style>
+    :root {
+      --landscape-primary: #054239;
+      --landscape-secondary: #428177;
+      --landscape-distant: #b9a779;
+      --landscape-highlight: #b9a779;
+
+      /* Light mode — quieter */
+      --distant-opacity: 0.025;
+      --atmosphere-opacity: 0.07;
+      --landscape-opacity: 0.12;
+      --ribbon-opacity: 0.38;
+      --highlight-opacity: 0.4;
+      --highlight-secondary-opacity: 0.18;
+      --foreground-opacity: 0.085;
+      --depth-opacity: 0.045;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --landscape-primary: #428177;
+        --landscape-secondary: #689f93;
+        --landscape-distant: #77694c;
+        --landscape-highlight: #988561;
+
+        /* Dark mode — slightly stronger than the previous version */
+        --distant-opacity: 0.045;
+        --atmosphere-opacity: 0.07;
+        --landscape-opacity: 0.105;
+        --ribbon-opacity: 0.23;
+        --highlight-opacity: 0.28;
+        --highlight-secondary-opacity: 0.14;
+        --foreground-opacity: 0.08;
+        --depth-opacity: 0.045;
+      }
+    }
+    .primary-fill {
+      fill: var(--landscape-primary);
+    }
+
+    .secondary-fill {
+      fill: var(--landscape-secondary);
+    }
+
+    .distant-fill {
+      fill: var(--landscape-distant);
+    }
+
+    .highlight-stroke {
+      stroke: var(--landscape-highlight);
+    }
+  </style>
+
+  <!-- Very subtle distant terrain -->
+  <path
+    class="distant-fill"
+    d="
+      M0 418
+      C38 405 76 404 116 414
+      C157 425 193 431 226 422
+      C246 417 263 411 280 409
+      V520
+      H0
+      Z
+    "
+    style="opacity: var(--distant-opacity)"
+  />
+
+  <!-- Upper atmospheric layer -->
+  <path
+    class="secondary-fill"
+    d="
+      M0 438
+      C43 418 87 418 128 432
+      C171 447 205 450 239 440
+      C253 436 267 430 280 424
+      V520
+      H0
+      Z
+    "
+    style="opacity: var(--atmosphere-opacity)"
+  />
+
+  <!-- Main soft landscape -->
+  <path
+    class="secondary-fill"
+    d="
+      M0 453
+      C44 432 91 432 135 449
+      C178 466 218 467 252 453
+      C263 449 272 444 280 439
+      V520
+      H0
+      Z
+    "
+    style="opacity: var(--landscape-opacity)"
+  />
+
+  <!-- Primary forest ribbon -->
+  <path
+    class="primary-fill"
+    d="
+      M0 441
+      C45 421 91 422 136 440
+      C180 458 218 460 251 448
+      C261 445 271 440 280 435
+      V463
+      C269 469 258 474 247 477
+      C214 487 176 483 134 466
+      C91 449 45 448 0 468
+      Z
+    "
+    style="opacity: var(--ribbon-opacity)"
+  />
+
+  <!-- Main flowing highlight -->
+  <path
+    class="highlight-stroke"
+    d="
+      M0 447
+      C45 427 91 428 135 446
+      C179 464 217 466 250 454
+      C261 450 271 445 280 440
+    "
+    fill="none"
+    stroke-width="2.25"
+    stroke-linecap="round"
+    style="opacity: var(--highlight-opacity)"
+  />
+
+  <!-- Fine secondary highlight -->
+  <path
+    class="highlight-stroke"
+    d="
+      M0 459
+      C45 442 91 443 134 460
+      C177 477 215 478 248 468
+      C260 464 270 459 280 454
+    "
+    fill="none"
+    stroke-width="0.9"
+    stroke-linecap="round"
+    style="opacity: var(--highlight-secondary-opacity)"
+  />
+
+  <!-- Foreground grounding layer -->
+  <path
+    class="secondary-fill"
+    d="
+      M0 476
+      C45 460 91 461 134 478
+      C178 495 217 494 251 482
+      C262 478 272 473 280 468
+      V520
+      H0
+      Z
+    "
+    style="opacity: var(--foreground-opacity)"
+  />
+
+  <!-- Bottom depth -->
+  <path
+    class="primary-fill"
+    d="
+      M0 495
+      C49 482 94 484 136 498
+      C178 512 218 510 251 499
+      C262 495 272 491 280 487
+      V520
+      H0
+      Z
+    "
+    style="opacity: var(--depth-opacity)"
+  />
+</svg>

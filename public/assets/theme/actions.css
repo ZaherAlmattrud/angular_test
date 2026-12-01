@@ -1,0 +1,93 @@
+/* Brand actions, focus, and disabled state.
+   primary = Forest, secondary = Wheat/Gold, tertiary = Umber.
+*/
+
+@theme inline {
+  /* ------------------------------------------------------------------------
+     SEMANTIC ACTIONS
+     ------------------------------------------------------------------------
+     primary   = Forest main action.
+     secondary = Wheat/Gold supporting brand action.
+     tertiary  = Umber third-level brand action.
+     ------------------------------------------------------------------------ */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-surface-text: var(--primary-surface-text);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-surface-text: var(--secondary-surface-text);
+
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-hover: var(--tertiary-hover);
+  --color-tertiary-active: var(--tertiary-active);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-tertiary-surface-text: var(--tertiary-surface-text);
+
+
+
+  --color-ring: var(--ring);
+
+  /* ------------------------------------------------------------------------
+     DISABLED
+     ------------------------------------------------------------------------ */
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-disabled-border: var(--disabled-border);
+
+  /* Common action shorthand utilities. */
+  --color-on-primary: var(--primary-foreground);
+  --color-on-secondary: var(--secondary-foreground);
+  --color-on-tertiary: var(--tertiary-foreground);
+  --color-focus: var(--ring);
+}
+
+@layer base {
+  :root {
+    --primary: var(--color-forest-500);
+    --primary-hover: var(--color-forest-400);
+    --primary-active: var(--color-forest-700);
+    --primary-foreground: var(--color-white);
+    --primary-surface-text: var(--color-forest-700);
+    --secondary: var(--color-wheat-500);
+    --secondary-hover: var(--color-wheat-400);
+    --secondary-active: var(--color-wheat-700);
+    --secondary-foreground: var(--color-neutral-950);
+    --secondary-surface-text: var(--color-wheat-800);
+    --tertiary: var(--color-umber-700);
+    --tertiary-hover: var(--color-umber-600);
+    --tertiary-active: var(--color-umber-900);
+    --tertiary-foreground: var(--color-neutral-100);
+    --tertiary-surface-text: var(--color-umber-700);
+    --ring: var(--color-forest-400);
+    --disabled: var(--color-neutral-100);
+    --disabled-foreground: var(--color-neutral-400);
+    --disabled-border: var(--color-neutral-200);
+  }
+
+  :root[data-theme='dark'] {
+    --primary: var(--color-forest-400);
+    --primary-hover: var(--color-forest-500);
+    --primary-active: var(--color-forest-700);
+    --primary-foreground: var(--color-white);
+    --primary-surface-text: var(--color-forest-300);
+    --secondary: var(--color-wheat-500);
+    --secondary-hover: var(--color-wheat-400);
+    --secondary-active: var(--color-wheat-700);
+    --secondary-foreground: var(--color-neutral-950);
+    --secondary-surface-text: var(--color-wheat-300);
+    --tertiary: var(--color-umber-700);
+    --tertiary-hover: var(--color-umber-600);
+    --tertiary-active: var(--color-umber-900);
+    --tertiary-foreground: var(--color-neutral-100);
+    --tertiary-surface-text: var(--color-umber-300);
+    --ring: var(--color-wheat-500);
+    --disabled: var(--color-neutral-700);
+    --disabled-foreground: var(--color-neutral-500);
+    --disabled-border: var(--color-neutral-600);
+  }
+}
