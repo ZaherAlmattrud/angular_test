@@ -69,6 +69,17 @@ export class Sidebar {
   // Add links or groups here when the new application has destinations.
   protected readonly sidebarItems: readonly SidebarItem[] = [
     { type: 'link', label: 'الرئيسية', route: '/', icon: 'tablerHome', activeIcon: 'tablerHomeFill' },
+    {
+    type: 'group',
+    label: 'طلبات الترخيص',
+    route: '/applications',
+    icon: 'tablerHome',
+    activeIcon: 'tablerHomeFill',
+    children: [
+      { label: 'طلباتي', route: '/applications' },
+      { label: 'طلب جديد', route: '/applications/new' },
+    ],
+  },
   ];
 
   constructor() {
