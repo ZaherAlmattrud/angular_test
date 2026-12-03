@@ -1,9 +1,10 @@
 import { Component , computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FormStep } from './form-step/form-step';
 
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink ,  FormStep],
   selector: 'app-applications-create',
   styleUrl: './applications-create.css',
   templateUrl: './applications-create.html',

@@ -1,42 +1,33 @@
 <p>المرحلة الحالية: {{ currentStep() }} من 4</p>
 <div>
-  <button
-    type="button"
-    (click)="prevStep()"
-    [disabled]="!canGoPrevious()"
-  >
+  <button type="button" (click)="prevStep()" [disabled]="!canGoPrevious()">
     السابق
   </button>
 
-  <button
-    type="button"
-    (click)="nextStep()"
-    [disabled]="!canGoNext()"
-  >
+  <button type="button" (click)="nextStep()" [disabled]="!canGoNext()">
     التالي
   </button>
 
   @switch (currentStep()) {
   @case (1) {
-    <section>
-      <h3>المرحلة 1: بيانات مقدم الطلب</h3>
-    </section>
+
+  <app-form-step [stepNumber]="1" title="بيانات مقدم الطلب">
+
+     
+
+  </app-form-step>
+
   }
+
   @case (2) {
-    <section>
-      <h3>المرحلة 2: بيانات المحطة والموقع</h3>
-    </section>
+  <app-form-step [stepNumber]="2" title="بيانات المحطة والموقع" />
   }
   @case (3) {
-    <section>
-      <h3>المرحلة 3: الوثائق والمرفقات</h3>
-    </section>
+  <app-form-step [stepNumber]="3" title="الوثائق والمرفقات" />
+
   }
   @case (4) {
-    <section>
-      <h3>المرحلة 4: المراجعة والتأكيد</h3>
-    </section>
+  <app-form-step [stepNumber]="4" title="المراجعة والتأكيد" />
   }
-}
+  }
 </div>
-
