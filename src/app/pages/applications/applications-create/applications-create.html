@@ -1,33 +1,23 @@
-<p>المرحلة الحالية: {{ currentStep() }} من 4</p>
-<div>
-  <button type="button" (click)="prevStep()" [disabled]="!canGoPrevious()">
+ <div class="wizard-progress">
+  الخطوة {{ currentStep() }} من {{ totalSteps }}
+</div>
+<app-form-step [config]="activeStepConfig()" />
+<div class="wizard-actions">
+  <button
+    type="button"
+    [disabled]="!canGoPrevious()"
+    (click)="prevStep()"
+  >
     السابق
   </button>
 
-  <button type="button" (click)="nextStep()" [disabled]="!canGoNext()">
-    التالي
-  </button>
-
-  @switch (currentStep()) {
-  @case (1) {
-
-  <app-form-step [stepNumber]="1" title="بيانات مقدم الطلب">
-
-     
-
-  </app-form-step>
-
-  }
-
-  @case (2) {
-  <app-form-step [stepNumber]="2" title="بيانات المحطة والموقع" />
-  }
-  @case (3) {
-  <app-form-step [stepNumber]="3" title="الوثائق والمرفقات" />
-
-  }
-  @case (4) {
-  <app-form-step [stepNumber]="4" title="المراجعة والتأكيد" />
-  }
+  @if (canGoNext()) {
+    <button type="button" (click)="nextStep()">
+      التالي
+    </button>
+  } @else {
+    <button type="button">
+      إرسال الطلب
+    </button>
   }
 </div>
