@@ -52,9 +52,9 @@ export const APPLICATION_STEPS: readonly FormStepConfig[] = [
                 type: 'select',
                 required: true,
                 options: [
-                    { label: 'ترخيص جديد', value: 'new' },
-                    { label: 'تجديد ترخيص', value: 'renewal' },
-                    { label: 'تعديل بيانات', value: 'amendment' },
+                    { label: ' جديد', value: 'new' },
+                    { label: ' تسوية', value: 'renewal' },
+
                 ],
             },
             {

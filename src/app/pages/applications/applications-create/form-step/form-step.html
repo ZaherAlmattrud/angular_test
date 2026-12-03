@@ -10,13 +10,17 @@
         @switch (field.type) {
         @case ('checkbox') {
         <label>
-            <input type="checkbox" [name]="field.name" />
+            <input type="checkbox" [name]="field.name" [checked]="getBooleanValue(field.name)"
+                (change)="onFieldInput(field.name, $event)" />
             {{ field.label }}
         </label>
         }
+
+
         @case ('select') {
         <label [for]="field.name">{{ field.label }}</label>
-        <select [id]="field.name" [name]="field.name">
+        <select [id]="field.name" [name]="field.name" [value]="getStringValue(field.name)"
+            (change)="onFieldInput(field.name, $event)">
             @for (option of field.options ?? []; track option.value) {
             <option [value]="option.value">{{ option.label }}</option>
             }
@@ -25,11 +29,15 @@
         @case ('file') {
         <label [for]="field.name">{{ field.label }}</label>
         <input [id]="field.name" [name]="field.name" type="file" [accept]="field.accept ?? '.pdf'"
-            [multiple]="field.multiple ?? false" />
+            [multiple]="field.multiple ?? false" (change)="onPdfChange($event)" />
+        @if (pdfFileName(); as fileName) {
+        <small>الملف المحدد: {{ fileName }}</small>
+        }
         }
         @default {
         <label [for]="field.name">{{ field.label }}</label>
-        <input [id]="field.name" [name]="field.name" [type]="field.type" [placeholder]="field.placeholder ?? ''" />
+        <input [id]="field.name" [name]="field.name" [type]="field.type" [placeholder]="field.placeholder ?? ''"
+            [value]="getStringValue(field.name)" (input)="onFieldInput(field.name, $event)" />
         }
         }
     </div>

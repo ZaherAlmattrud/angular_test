@@ -1,23 +1,37 @@
- <div class="wizard-progress">
-  الخطوة {{ currentStep() }} من {{ totalSteps }}
-</div>
-<app-form-step [config]="activeStepConfig()" />
-<div class="wizard-actions">
-  <button
-    type="button"
-    [disabled]="!canGoPrevious()"
-    (click)="prevStep()"
-  >
-    السابق
-  </button>
+<div class="wizard-container">
+  <div class="wizard-progress">
+    الخطوة {{ currentStep() }} من {{ totalSteps }}
+  </div>
 
-  @if (canGoNext()) {
-    <button type="button" (click)="nextStep()">
-      التالي
+  <app-form-step
+    [config]="activeStepConfig()"
+    [values]="formValues()"
+    [pdfFileName]="pdfFile()?.name ?? null"
+    (valueChange)="updateFieldValue($event)"
+    (pdfSelect)="updatePdfFile($event)"
+  />
+
+  <div class="wizard-actions">
+    <button
+      type="button"
+      [disabled]="!canGoPrevious()"
+      (click)="prevStep()"
+    >
+      السابق
     </button>
-  } @else {
-    <button type="button">
-      إرسال الطلب
-    </button>
-  }
+
+    @if (canGoNext()) {
+      <button type="button" (click)="nextStep()">
+        التالي
+      </button>
+    } @else {
+      <button
+        type="button"
+        [disabled]="!isCurrentStepValid()"
+        (click)="submitApplication()"
+      >
+        إرسال الطلب
+      </button>
+    }
+  </div>
 </div>
