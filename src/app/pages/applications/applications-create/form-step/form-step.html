@@ -1,6 +1,37 @@
 <section>
+    <h3>المرحلة {{ config().stepNumber }}: {{ config().title }}</h3>
 
-    <h3>المرحلة {{ stepNumber() }}: {{ title() }}</h3>
-    <ng-content />
-    
+    @if (config().description; as desc) {
+    <p>{{ desc }}</p>
+    }
+
+    @for (field of config().fields; track field.name) {
+    <div>
+        @switch (field.type) {
+        @case ('checkbox') {
+        <label>
+            <input type="checkbox" [name]="field.name" />
+            {{ field.label }}
+        </label>
+        }
+        @case ('select') {
+        <label [for]="field.name">{{ field.label }}</label>
+        <select [id]="field.name" [name]="field.name">
+            @for (option of field.options ?? []; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+            }
+        </select>
+        }
+        @case ('file') {
+        <label [for]="field.name">{{ field.label }}</label>
+        <input [id]="field.name" [name]="field.name" type="file" [accept]="field.accept ?? '.pdf'"
+            [multiple]="field.multiple ?? false" />
+        }
+        @default {
+        <label [for]="field.name">{{ field.label }}</label>
+        <input [id]="field.name" [name]="field.name" [type]="field.type" [placeholder]="field.placeholder ?? ''" />
+        }
+        }
+    </div>
+    }
 </section>
